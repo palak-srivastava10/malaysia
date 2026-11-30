@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuala Lumpur Trip, 11 to 15 Dec</title>
+<meta name="description" content="Day-by-day interactive plan for Kuala Lumpur, 11 to 15 Dec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ff;--card:#ffffff;--ink:#1e1b3a;--mute:#6b6890;--line:#ddd7f5;--c:#7b5cf5;--shadow:0 6px 24px rgba(60,40,140,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#14122a;--card:#201d3f;--ink:#f1eeff;--mute:#a9a5cf;--line:#38336a;--shadow:0 6px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,.num{font-family:"Fredoka","DM Sans",system-ui,sans-serif;font-weight:600;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding:44px 0 18px}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.05;letter-spacing:-.5px}
+header p{margin:10px 0 0;color:var(--mute);font-size:17px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0 18px;position:sticky;top:0;padding:10px 0;background:var(--bg);z-index:5}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:8px 4px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:0;transition:transform .15s,border-color .15s,background .15s}
+.tab:hover{transform:translateY(-2px)}
+.tab .num{font-size:22px;line-height:1.1}
+.tab small{font-size:12px;color:var(--mute)}
+.tab[aria-selected=true]{background:var(--tc);border-color:var(--tc);color:#fff}
+.tab[aria-selected=true] small{color:#ffffffd0}
+.tab:focus-visible,.head:focus-visible,.chk:focus-visible,.reset:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.panel{--c:#7b5cf5}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.big{font-size:44px}
+h2{font-size:clamp(24px,5vw,32px);line-height:1.15}
+.when{color:var(--mute);font-size:15px}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 22px}
+.bar{flex:1;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:99px;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.pt{font-size:14px;color:var(--mute);min-width:112px;text-align:right}
+.reset{border:0;background:none;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;padding:4px}
+ol{list-style:none;margin:0;padding:0}
+.stop{position:relative;padding-left:46px}
+.stop::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:4px;background:var(--line)}
+.stop:first-child::before{top:30px}
+.leg::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px)}
+.dot{position:absolute;left:6px;top:22px;width:26px;height:26px;border-radius:50%;background:var(--card);border:4px solid var(--c);z-index:1;transition:background .2s,transform .2s}
+.stop.done .dot{background:var(--c);transform:scale(1.15)}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin:8px 0;border:2px solid transparent;transition:border-color .2s}
+.stop.open .card{border-color:var(--c)}
+.row{display:flex;align-items:center}
+.head{flex:1;display:flex;align-items:center;gap:12px;padding:14px 8px 14px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:20px}
+.emo{font-size:30px;width:40px;text-align:center}
+.tt{display:block;font-weight:700;font-size:17px;line-height:1.25}
+.tm{display:block;color:var(--c);font-weight:700;font-size:14px}
+.done .tt{text-decoration:line-through;text-decoration-color:var(--c);opacity:.65}
+.chev{margin-left:auto;transition:transform .25s;color:var(--mute)}
+.open .chev{transform:rotate(180deg)}
+.chk{width:34px;height:34px;margin-right:14px;border-radius:50%;border:3px solid var(--line);background:none;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:all .2s;flex:none}
+.chk:hover{border-color:var(--c)}
+.done .chk{background:var(--c);border-color:var(--c);animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.3)}}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.open .more{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.more p{margin:0;padding:0 18px 16px 68px;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:8px;margin:8px 0;padding:6px 14px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent);font-size:14px;font-weight:500;position:relative;z-index:1}
+.leg{padding-left:46px}
+.party{text-align:center;font-family:"Fredoka",sans-serif;font-size:22px;margin:18px 0 0;min-height:30px}
+footer{margin:56px 0 0;padding:26px 18px 34px;text-align:center;color:var(--mute);border-top:2px dashed var(--line)}
+.heart{display:inline-block;color:#ff4f8b;animation:beat 1.6s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
+.swap{animation:swap .35s ease}
+@keyframes swap{from{opacity:0;transform:translateX(14px)}}
+@media (max-width:480px){.tab small{display:none}.pt{min-width:0}.more p{padding-left:18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Kuala Lumpur trip, 11 to 15 Dec</h1>
+    <p>Staying at Star Suites, KLCC (check-in 3 pm). Pick a day, tap a stop to see details, and tick it off as you go.</p>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Trip days" id="tabs"></nav>
+  <main class="panel" id="panel" role="tabpanel" aria-live="polite"></main>
+</div>
+<footer>Made with love by Palak <span class="heart" aria-hidden="true">&#10084;</span></footer>
+
+<script>
+const D=[
+{n:"Fri 11 Dec",s:"Arrive",t:"Arrive, Chinatown and KLCC",e:"🛬",c:"#7b5cf5",f:[
+["Morning","🛬","Land at KLIA","Immigration, then KLIA Ekspres to KL Sentral (about 30 min) and a ride to KLCC (about 20 min). Adjust to your flight time."],
+["10:30","🧳","Drop bags at the hotel","Star Suites can hold your luggage until the 3 pm check-in."],
+["🚕","Grab, about 20 min"],
+["11:20","🛍️","Central Market and Petaling Street","Souvenirs, local candies and lunch in Chinatown. Plan to finish around 1:15."],
+["🚕","Grab, about 20 to 25 min"],
+["3:00","🏨","Check in and freshen up","Rest from 2 pm near the hotel, then check in at 3."],
+["🚶","Walk, 5 to 10 min"],
+["4:00","🐠","Aquaria KLCC","Underwater tunnel and aquarium, about 2 hours. Book tickets online to save money."],
+["6:00","🌆","Petronas Towers and KLCC Park","Photos from outside and the fountain show after dark (check show times)."],
+["7:30","🍜","Dinner at Suria KLCC","Browse Kinokuniya for anime and manga, plus chocolate shops."]]},
+{n:"Sat 12 Dec",s:"Old KL",t:"Batu Caves, Old KL and Night Food",e:"🕌",c:"#ff8a4c",f:[
+["🚕","Grab, 30 to 40 min (leave 7:45)"],
+["8:30","⛰️","Batu Caves","272 steps and the giant golden statue. Go early to beat the heat and crowds. Done by about 10:45."],
+["🚕","Grab, 35 to 45 min"],
+["11:30","🏛️","Merdeka Square area","Sultan Abdul Samad Building and Masjid Jamek (exterior). All within walking distance, until about 1:15."],
+["1:15","🍛","Lunch","Chinatown or Little India area."],
+["🚕","Grab, 20 to 30 min"],
+["2:45","🏯","Thean Hou Temple","Colourful six-tier Chinese temple. Stay about an hour."],
+["🚕","Grab to hotel, about 25 min"],
+["4:30","😴","Rest at the hotel","Freshen up before the evening."],
+["🚕","Grab, 15 to 20 min"],
+["6:00","🗼","KL Tower","Sunset skyline views. Sunset is around 7 pm, so stay until about 7:45."],
+["🚕","Grab, about 15 min"],
+["8:15","🍢","Jalan Alor night food street","Street food for dinner. Back at the hotel by 10 pm (10 to 15 min)."]]},
+{n:"Sun 13 Dec",s:"Concert",t:"BTS Concert Day",e:"💜",c:"#ff4fa0",f:[
+["Full day","🎤","BTS concert at Nasional Stadium","Bukit Jalil. No other plans today. Rest, and travel to and from the venue as per your ticket timings."]]},
+{n:"Mon 14 Dec",s:"Shopping",t:"Skyline and Shopping Day",e:"🛍️",c:"#12a99a",f:[
+["9:15","☕","Breakfast","Then leave for Merdeka 118."],
+["🚕","Grab, 15 to 20 min"],
+["10:00","🏙️","Merdeka 118 Observation Deck","Tallest tower in Malaysia. Check opening hours and book online."],
+["🚶","Walk, 10 to 15 min"],
+["11:30","🎨","Kwai Chai Hong","Colourful heritage alley, then lunch in Chinatown."],
+["🚕","Grab, about 15 min"],
+["1:30","🎎","Sungei Wang Plaza","Cheap anime and K-pop merch."],
+["🚶","Short walk"],
+["3:30","🍡","Pavilion KL","Japanese candies and Tokyo Street."],
+["🚶","Walk, about 10 min"],
+["5:30","🧸","Low Yat Plaza","Figures, toys and hobby shops."],
+["6:30","🍫","Bukit Bintang chocolates","Beryl's and other chocolate stops for gifts, then dinner."],
+["🚕","Grab to hotel, 10 to 15 min (8:00)"]]},
+{n:"Tue 15 Dec",s:"Checkout",t:"Last Shopping and Checkout",e:"✈️",c:"#3d8bff",f:[
+["8:00","🧳","Breakfast and packing","Keep fragile merch and chocolates in your cabin bag."],
+["10:00","🍬","Last shopping at Suria KLCC","Final candies and chocolates. The mall opens at 10 am."],
+["Checkout","🏨","Check out","Confirm your hotel's checkout time."],
+["After","🚆","Head to the airport","KLCC to KL Sentral, then KLIA Ekspres (about 1 hr 15 min total). Arrive 3 hours before your flight."]]}
+];
+const $=q=>document.querySelector(q);
+let cur=0,done={};
+try{done=JSON.parse(localStorage.getItem("klDone")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("klDone",JSON.stringify(done))}catch(e){}};
+const stops=d=>D[d].f.filter(x=>x.length==4);
+const cnt=d=>stops(d).filter((_,i)=>done[d+"-"+i]).length;
+
+function tabs(){
+  $("#tabs").innerHTML=D.map((d,i)=>`<button class="tab" role="tab" style="--tc:${d.c}" aria-selected="${i==cur}" data-i="${i}"><span class="num">${d.n.split(" ")[1]}</span><small>${d.s}</small></button>`).join("");
+}
+function panel(anim){
+  const d=D[cur],p=$("#panel");let k=-1;
+  p.style.setProperty("--c",d.c);
+  const total=stops(cur).length;
+  p.innerHTML=`<div class="top"><span class="big">${d.e}</span><div><h2>${d.t}</h2><div class="when">${d.n}</div></div></div>
+  <div class="prog"><div class="bar"><i id="fill"></i></div><span class="pt" id="pt"></span><button class="reset" id="reset">Reset</button></div>
+  <ol>${d.f.map(x=>{
+    if(x.length==2)return `<li class="leg"><span class="pill">${x[0]} ${x[1]}</span></li>`;
+    k++;const id=cur+"-"+k;
+    return `<li class="stop${done[id]?" done":""}" data-id="${id}"><span class="dot"></span><div class="card"><div class="row">
+      <button class="head" aria-expanded="false"><span class="emo">${x[1]}</span><span><span class="tm">${x[0]}</span><span class="tt">${x[2]}</span></span><span class="chev">▾</span></button>
+      <button class="chk" aria-label="Mark ${x[2]} as done" aria-pressed="${!!done[id]}">${done[id]?"✓":""}</button></div>
+      <div class="more"><div><p>${x[3]}</p></div></div></div></li>`}).join("")}</ol>
+  <div class="party" id="party"></div>`;
+  if(anim){p.classList.remove("swap");void p.offsetWidth;p.classList.add("swap")}
+  update();
+}
+function update(){
+  const total=stops(cur).length,n=cnt(cur);
+  $("#fill").style.width=(n/total*100)+"%";
+  $("#pt").textContent=n+" of "+total+" stops done";
+  $("#party").textContent=n==total?"Day complete. Enjoy! 🎉":"";
+}
+function go(i,anim=true){cur=i;tabs();panel(anim);history.replaceState(null,"","#day"+(i+1))}
+
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)go(+b.dataset.i)});
+$("#tabs").addEventListener("keydown",e=>{
+  if(e.key=="ArrowRight"||e.key=="ArrowLeft"){go((cur+(e.key=="ArrowRight"?1:4))%5);$(".tab[aria-selected=true]").focus()}
+});
+$("#panel").addEventListener("click",e=>{
+  const li=e.target.closest(".stop");
+  if(e.target.closest("#reset")){for(const k in done)if(k.startsWith(cur+"-"))delete done[k];save();panel(false);return}
+  if(!li)return;
+  if(e.target.closest(".chk")){
+    const id=li.dataset.id;done[id]=!done[id];if(!done[id])delete done[id];save();
+    const on=!!done[id];li.classList.toggle("done",on);
+    const c=li.querySelector(".chk");c.textContent=on?"✓":"";c.setAttribute("aria-pressed",on);update();
+  }else if(e.target.closest(".head")){
+    const o=li.classList.toggle("open");li.querySelector(".head").setAttribute("aria-expanded",o);
+  }
+});
+const m=/#day([1-5])/.exec(location.hash);
+go(m?m[1]-1:0,false);
+</script>
+</body>
+</html>
