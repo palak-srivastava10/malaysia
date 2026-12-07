@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kuala Lumpur · BTS Concert Trip (11–15 Dec)</title>
-<meta name="description" content="HYBE-inspired responsive itinerary and BTS Malaysia concert companion for Kuala Lumpur, 11 to 15 Dec.">
+<title>Kuala Lumpur · 11–15 Dec</title>
+<meta name="description" content="Kuala Lumpur trip itinerary, Bukit Jalil concert rail route, currency converter, and emergency contacts for 11 to 15 Dec.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -17,11 +17,9 @@
     --mute: #5c5c66;
     --line: #e4e4eb;
     --accent: #6d28d9;
-    --accent-ink: #ffffff;
     --accent-soft: rgba(109, 40, 217, 0.08);
     --danger: #dc2626;
-    --danger-soft: rgba(220, 38, 38, 0.08);
-    --nav-bg: rgba(248, 248, 250, 0.88);
+    --nav-bg: rgba(248, 248, 250, 0.94);
   }
 
   html.dark {
@@ -32,11 +30,9 @@
     --mute: #9e9ea9;
     --line: #24242b;
     --accent: #8b5cf6;
-    --accent-ink: #09090b;
     --accent-soft: rgba(139, 92, 246, 0.14);
     --danger: #f87171;
-    --danger-soft: rgba(248, 113, 113, 0.12);
-    --nav-bg: rgba(9, 9, 11, 0.88);
+    --nav-bg: rgba(9, 9, 11, 0.94);
   }
 
   * { box-sizing: border-box; }
@@ -46,6 +42,7 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
     background: var(--bg);
     color: var(--ink);
     font: 16px/1.55 "DM Sans", system-ui, -apple-system, sans-serif;
@@ -54,31 +51,24 @@
   }
   main { flex: 1; }
   html.dark body { letter-spacing: 0.005em; }
-  h1, h2, h3, h4, .display {
-    font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
-    margin: 0;
-  }
-  .mono {
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-variant-numeric: tabular-nums;
-  }
+  h1, h2, h3, h4, .display { font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif; margin: 0; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
   a { color: inherit; }
   button { font: inherit; color: inherit; }
-  button:focus-visible, a:focus-visible, input:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   .container {
-    max-width: 1200px;
+    max-width: 1024px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 16px;
   }
+  @media (min-width: 640px) { .container { padding: 0 24px; } }
+  @media (min-width: 768px) { .container { padding: 0 32px; } }
 
   .module-view { display: none; }
   .module-view.is-active { display: block; }
 
-  /* Three-zone architectural top bar */
+  /* Compact 3-zone Top Bar */
   .topbar {
     position: sticky;
     top: 0;
@@ -93,14 +83,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-  }
-  .brand-wrap {
-    display: flex;
-    align-items: center;
     gap: 12px;
-    flex-shrink: 0;
   }
+  .brand-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; flex-shrink: 0; }
   .burger-btn {
     width: 40px;
     height: 40px;
@@ -124,13 +109,8 @@
     padding: 0;
     cursor: pointer;
     white-space: nowrap;
-    flex-shrink: 0;
   }
-  .topnav {
-    display: none;
-    align-items: center;
-    gap: 28px;
-  }
+  .topnav { display: none; align-items: center; gap: 28px; }
   .topnav-btn {
     border: 0;
     background: transparent;
@@ -140,7 +120,6 @@
     color: var(--mute);
     cursor: pointer;
     white-space: nowrap;
-    transition: color 0.15s;
   }
   .topnav-btn:hover { color: var(--ink); }
   .topnav-btn[aria-current="page"] {
@@ -151,44 +130,45 @@
     text-decoration-thickness: 2px;
     text-underline-offset: 8px;
   }
-  .top-cta {
-    padding: 8px 16px;
-    border: 1px solid var(--ink);
-    background: var(--ink);
-    color: var(--bg);
-    font-size: 13px;
-    font-weight: 600;
+  .theme-top-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
     border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    flex-shrink: 0;
-    min-height: 36px;
-    transition: opacity 0.15s;
   }
-  .top-cta:hover { opacity: 0.86; }
-  @media (min-width: 768px) {
-    .topnav { display: flex; }
-    .container { padding: 0 32px; }
-  }
+  .theme-top-btn:hover { border-color: var(--ink); }
+  @media (min-width: 768px) { .topnav { display: flex; } }
 
-  /* Page Header & Back Button for Dedicated Pages */
-  .page-section { padding: 40px 0 64px; }
+  /* Page Headers */
+  .page-section { padding: 24px 0 48px; }
+  @media (min-width: 640px) { .page-section { padding: 36px 0 60px; } }
   .page-header {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 24px;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 18px;
     border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 640px) {
+    .page-header { flex-direction: row; align-items: flex-end; justify-content: space-between; }
   }
   .back-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 38px;
+    min-height: 40px;
     padding: 6px 12px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     border: 1px solid var(--line);
     border-radius: 4px;
     background: var(--surface);
@@ -198,180 +178,26 @@
     cursor: pointer;
   }
   .back-btn:hover { border-color: var(--ink); color: var(--ink); }
-  .page-kicker { font-size: 12px; color: var(--mute); margin-bottom: 6px; font-weight: 600; }
-  .page-title {
-    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.12;
-  }
-  .page-sub { margin: 8px 0 0; color: var(--mute); font-size: 14px; max-width: 62ch; }
+  .page-kicker { font-size: 12px; color: var(--mute); margin-bottom: 4px; font-weight: 600; }
+  .page-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
 
-  /* Hero section */
-  .hero {
-    padding: 40px 0 36px;
-    border-bottom: 1px solid var(--line);
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 28px;
-    align-items: stretch;
-  }
-  @media (min-width: 1024px) {
-    .hero { padding: 60px 0 48px; }
-    .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 48px; }
-  }
-  .hero-meta {
+  /* Itinerary Workspace (No Marketing Hero) */
+  .itinerary-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    color: var(--mute);
-    margin-bottom: 16px;
-  }
-  .hero h1 {
-    font-size: clamp(2.15rem, 4.2vw, 3.6rem);
-    line-height: 1.04;
-    letter-spacing: -0.03em;
-    font-weight: 800;
-    text-wrap: balance;
-  }
-  .hero-sub {
-    margin: 18px 0 28px;
-    color: var(--mute);
-    font-size: 16px;
-    max-width: 56ch;
-  }
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-  }
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 10px 20px;
-    background: var(--accent);
-    color: #ffffff;
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: filter 0.15s;
-  }
-  .btn-primary:hover { filter: brightness(1.08); }
-  .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 10px 18px;
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    font-weight: 500;
-    font-size: 14px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: border-color 0.15s;
-  }
-  .btn-outline:hover { border-color: var(--ink); }
-
-  .hero-visual {
-    position: relative;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    overflow: hidden;
-    background: #100e1c;
-    min-height: 240px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
-  .hero-visual svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .hero-caption {
-    position: relative;
-    z-index: 2;
-    padding: 20px 22px;
-    background: linear-gradient(to top, rgba(9,9,11,0.92), rgba(9,9,11,0.35), transparent);
-    color: #f4f4f6;
-  }
-  .hero-caption-kicker { font-size: 12px; color: #c4b5fd; margin-bottom: 4px; }
-  .hero-caption-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 18px; }
-
-  .facts-strip {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    border-top: 1px solid var(--line);
-    margin-top: 36px;
-    padding-top: 24px;
-    gap: 20px;
-  }
-  @media (min-width: 768px) {
-    .facts-strip { grid-template-columns: repeat(4, 1fr); }
-  }
-  .fact-label { font-size: 12px; color: var(--mute); margin-bottom: 4px; }
-  .fact-val { font-family: "Plus Jakarta Sans", sans-serif; font-size: 16px; font-weight: 700; }
-
-  /* Itinerary Workspace */
-  .workspace { padding: 40px 0 64px; }
-  .workspace-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 20px;
+    gap: 10px;
+    padding-bottom: 16px;
     border-bottom: 1px solid var(--line);
-    margin-bottom: 28px;
+    margin-bottom: 20px;
   }
-  .toolbar-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
-  .theme-switch {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    border-radius: 4px;
-    padding: 3px;
-    gap: 2px;
-  }
-  .theme-btn {
-    border: 0;
-    background: transparent;
-    color: var(--mute);
-    padding: 6px 12px;
-    font-size: 13px;
-    font-weight: 500;
-    border-radius: 3px;
-    cursor: pointer;
-    min-height: 36px;
-    white-space: nowrap;
-  }
-  .theme-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-
-  .layout-split { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  .layout-split { display: grid; grid-template-columns: 1fr; gap: 22px; }
   @media (min-width: 1024px) {
-    .layout-split { grid-template-columns: 320px 1fr; gap: 44px; align-items: start; }
+    .layout-split { grid-template-columns: 310px 1fr; gap: 36px; align-items: start; }
   }
 
-  .day-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .day-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   @media (min-width: 640px) { .day-rail { grid-template-columns: repeat(6, 1fr); } }
   @media (min-width: 1024px) {
     .day-rail {
@@ -391,14 +217,14 @@
     align-items: flex-start;
     justify-content: center;
     gap: 2px;
-    padding: 12px 14px;
-    min-height: 56px;
+    padding: 8px 10px;
+    min-height: 50px;
+    min-width: 0;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 4px;
     cursor: pointer;
     text-align: left;
-    transition: background-color 0.15s, border-color 0.15s;
   }
   @media (min-width: 1024px) {
     .day-tab {
@@ -408,38 +234,36 @@
       border: 0;
       border-bottom: 1px solid var(--line);
       border-radius: 0;
-      padding: 16px 18px;
+      padding: 15px 18px;
     }
     .day-tab:last-child { border-bottom: 0; }
   }
   .day-tab:hover { background: var(--surface-subtle); }
   .day-tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .day-tab.is-concert[aria-selected="true"] { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-  .tab-main { display: flex; align-items: baseline; gap: 10px; }
-  .tab-num { font-size: 12px; opacity: 0.65; }
-  .tab-name { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 14px; white-space: nowrap; }
-  .tab-sub { font-size: 12px; opacity: 0.72; white-space: nowrap; }
+  .tab-main { display: flex; align-items: baseline; gap: 6px; min-width: 0; max-width: 100%; }
+  .tab-num { font-size: 11px; opacity: 0.65; }
+  .tab-name { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tab-sub { font-size: 11px; opacity: 0.72; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 
-  .panel-header {
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--line);
-  }
-  .panel-kicker { font-size: 13px; color: var(--mute); margin-bottom: 6px; }
-  .panel-title { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
-  .panel-summary { margin: 8px 0 0; color: var(--mute); max-width: 60ch; }
-  .prog-row { display: flex; align-items: center; gap: 14px; margin: 18px 0 24px; }
+  .panel-header { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .panel-kicker { font-size: 12px; color: var(--mute); margin-bottom: 4px; }
+  .panel-title { font-size: clamp(1.25rem, 2.5vw, 1.75rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .panel-summary { margin: 6px 0 0; color: var(--mute); font-size: 14px; }
+  .prog-row { display: flex; align-items: center; gap: 12px; margin: 16px 0 18px; }
   .prog-track { flex: 1; height: 6px; background: var(--line); border-radius: 2px; overflow: hidden; }
   .prog-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-  .prog-label { font-size: 13px; color: var(--mute); white-space: nowrap; }
+  .prog-label { font-size: 12px; color: var(--mute); white-space: nowrap; }
   .reset-btn {
     border: 1px solid var(--line);
     background: transparent;
     color: var(--mute);
-    font-size: 13px;
-    padding: 6px 12px;
+    font-size: 12px;
+    padding: 6px 10px;
     min-height: 36px;
     border-radius: 4px;
     cursor: pointer;
+    flex-shrink: 0;
   }
   .reset-btn:hover { color: var(--ink); border-color: var(--ink); }
 
@@ -455,40 +279,42 @@
   .leg-row {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 20px;
+    gap: 10px;
+    padding: 10px 16px;
     background: var(--surface-subtle);
     border-bottom: 1px solid var(--line);
-    font-size: 13px;
+    font-size: 12px;
     color: var(--mute);
   }
-  .stop-row { border-bottom: 1px solid var(--line); transition: background-color 0.15s; }
+  .stop-row { border-bottom: 1px solid var(--line); }
   .stop-row:last-child { border-bottom: 0; }
   .stop-head-wrap { display: flex; align-items: stretch; }
   .stop-trigger {
     flex: 1;
-    display: grid;
-    grid-template-columns: 88px 1fr auto;
+    min-width: 0;
+    display: flex;
     align-items: center;
     gap: 12px;
-    padding: 16px 12px 16px 20px;
+    padding: 14px 10px 14px 16px;
     border: 0;
     background: transparent;
     text-align: left;
     cursor: pointer;
-    min-height: 60px;
+    min-height: 58px;
   }
-  @media (max-width: 520px) {
-    .stop-trigger { grid-template-columns: 1fr auto; padding: 14px 10px 14px 16px; }
-    .stop-time { grid-column: 1 / -1; margin-bottom: -4px; }
+  @media (min-width: 640px) {
+    .stop-trigger { display: grid; grid-template-columns: 88px 1fr auto; gap: 14px; padding: 16px 12px 16px 20px; }
   }
-  .stop-time { font-size: 13px; font-weight: 600; color: var(--accent); }
-  .stop-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3; }
-  .stop-area { display: block; font-size: 13px; color: var(--mute); font-weight: 400; margin-top: 2px; }
+  .stop-main { min-width: 0; flex: 1; }
+  @media (min-width: 640px) { .stop-main { display: contents; } }
+  .stop-time { display: block; font-size: 12px; font-weight: 600; color: var(--accent); }
+  .stop-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 15px; line-height: 1.3; display: block; margin-top: 2px; }
+  @media (min-width: 640px) { .stop-title { font-size: 16px; margin-top: 0; } }
+  .stop-area { display: block; font-size: 12px; color: var(--mute); font-weight: 400; margin-top: 2px; }
   .stop-row.done .stop-title { text-decoration: line-through; opacity: 0.55; }
-  .chev { color: var(--mute); transition: transform 0.2s ease; font-size: 13px; }
+  .chev { color: var(--mute); transition: transform 0.2s ease; font-size: 13px; flex-shrink: 0; }
   .stop-row.open .chev { transform: rotate(180deg); }
-  .chk-wrap { display: flex; align-items: center; padding-right: 14px; }
+  .chk-wrap { display: flex; align-items: center; padding-right: 12px; flex-shrink: 0; }
   .chk-btn {
     width: 44px;
     height: 44px;
@@ -503,21 +329,20 @@
   }
   .chk-btn:hover { border-color: var(--accent); }
   .stop-row.done .chk-btn { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-  .stop-body { display: none; padding: 0 20px 18px 120px; color: var(--mute); font-size: 15px; }
+  .stop-body { display: none; padding: 12px 16px 14px; border-top: 1px solid var(--line); color: var(--mute); font-size: 14px; }
   .stop-row.open .stop-body { display: block; }
-  @media (max-width: 520px) { .stop-body { padding: 0 16px 16px 16px; } }
+  @media (min-width: 640px) { .stop-body { padding: 12px 20px 16px 122px; } }
 
   .concert-box {
-    margin-top: 24px;
+    margin-top: 20px;
     border: 1px solid var(--line);
     border-radius: 6px;
     background: var(--surface);
-    padding: 22px;
+    padding: 18px;
   }
-  .concert-box h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-  .concert-box p { margin: 0 0 16px; color: var(--mute); font-size: 14px; }
+  .concert-box h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
   .prep-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .prep-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .prep-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .prep-item:last-child { border-bottom: 0; padding-bottom: 0; }
   .prep-chk {
     width: 44px;
@@ -533,12 +358,12 @@
   }
   .prep-item.done .prep-chk { background: var(--accent); border-color: var(--accent); color: #ffffff; }
   .prep-item.done .prep-label { text-decoration: line-through; opacity: 0.6; }
-  .prep-label { font-weight: 600; font-size: 15px; display: block; }
-  .prep-note { font-size: 13px; color: var(--mute); display: block; margin-top: 2px; }
+  .prep-label { font-weight: 600; font-size: 14px; display: block; }
+  .prep-note { font-size: 12px; color: var(--mute); display: block; margin-top: 2px; }
 
   .complete-banner {
-    margin-top: 18px;
-    padding: 14px 18px;
+    margin-top: 16px;
+    padding: 12px 16px;
     border: 1px solid var(--accent);
     background: var(--accent-soft);
     border-radius: 4px;
@@ -548,34 +373,34 @@
   }
   .complete-banner.show { display: block; }
 
-  /* Dedicated KL Transit Map Page */
-  .route-filters {
-    display: flex;
-    flex-wrap: wrap;
+  /* Focused To & Fro Concert Rail Map */
+  .dir-switch {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 4px;
     border: 1px solid var(--line);
     background: var(--surface);
     border-radius: 4px;
-    padding: 3px;
+    padding: 4px;
+    width: 100%;
   }
-  .rf-btn {
+  @media (min-width: 640px) { .dir-switch { width: auto; } }
+  .dir-btn {
     border: 0;
     background: transparent;
     color: var(--mute);
     font-size: 12px;
     font-weight: 600;
     padding: 8px 12px;
-    min-height: 38px;
+    min-height: 42px;
     border-radius: 3px;
     cursor: pointer;
     white-space: nowrap;
   }
-  .rf-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-  .transit-legend { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 22px; font-size: 12px; color: var(--mute); }
-  .leg-item { display: flex; align-items: center; gap: 8px; }
+  .dir-btn[aria-pressed="true"] { background: var(--accent); color: #ffffff; }
+  .transit-legend { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 16px; font-size: 12px; }
+  .leg-item { display: flex; align-items: center; gap: 8px; font-weight: 600; }
   .leg-swatch { display: inline-block; width: 22px; height: 8px; border-radius: 2px; }
-  .leg-interchange { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); }
-  .transit-mobile { margin-top: 18px; display: grid; gap: 14px; }
   .transit-desktop {
     display: none;
     margin-top: 18px;
@@ -585,23 +410,23 @@
     padding: 24px;
     overflow: hidden;
   }
+  .transit-mobile {
+    margin-top: 18px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    padding: 16px;
+  }
   @media (min-width: 768px) {
     .transit-mobile { display: none; }
     .transit-desktop { display: block; }
   }
-  .line-card { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); overflow: hidden; }
-  .line-card-top-bar { height: 5px; width: 100%; }
-  .line-card-head { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 12px; }
-  .line-card-name { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 14px; display: block; }
-  .line-card-dir { font-size: 12px; font-weight: 600; margin-top: 5px; display: block; }
-  .line-card-ret { font-size: 11px; color: var(--mute); margin-top: 2px; display: block; }
-  .v-stations { list-style: none; margin: 0; padding: 10px 14px; }
+  .v-stations { list-style: none; margin: 0; padding: 0; }
   .v-stop { position: relative; padding-left: 30px; }
-  .v-stop.dim { opacity: 0.35; }
   .v-spine-top, .v-spine-bot { position: absolute; left: 9px; width: 5px; }
   .v-spine-top { top: 0; height: 22px; }
   .v-spine-bot { top: 22px; bottom: 0; }
-  .v-dot { position: absolute; left: 4px; top: 15px; width: 15px; height: 15px; border-radius: 50%; border: 3px solid var(--surface); }
+  .v-dot { position: absolute; left: 3px; top: 14px; width: 17px; height: 17px; border-radius: 50%; border: 3px solid var(--surface); }
   .v-dot-ring {
     position: absolute;
     left: 2px;
@@ -617,13 +442,12 @@
   .v-dot-ring i { display: block; width: 7px; height: 7px; border-radius: 50%; }
   .v-btn {
     width: 100%;
-    min-height: 48px;
+    min-height: 52px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     padding: 8px 12px;
-    margin: 2px 0;
     border: 0;
     border-radius: 4px;
     background: transparent;
@@ -632,305 +456,83 @@
   }
   .v-btn:hover { background: var(--surface-subtle); }
   .v-btn[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
-  .v-name { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 14px; }
-  .v-base { font-size: 11px; font-weight: 700; color: var(--accent); margin-left: 6px; }
-  .v-day { font-size: 12px; color: var(--mute); display: block; margin-top: 2px; }
-  .v-right { text-align: right; flex-shrink: 0; }
-  .v-code { font-size: 12px; font-weight: 700; display: block; }
-  .v-time-klcc { font-size: 11px; color: var(--mute); display: block; }
-  .v-hop { padding: 4px 0 8px 12px; font-size: 11px; color: var(--mute); }
-  .v-hop strong { color: var(--ink); font-weight: 600; }
+  .v-hop { padding: 8px 0 10px 12px; font-size: 12px; color: var(--mute); }
+  .v-hop strong { color: var(--ink); }
   .station-detail {
     margin-top: 16px;
     border: 1px solid var(--line);
     border-radius: 6px;
     background: var(--surface);
-    padding: 18px 20px;
+    padding: 16px 18px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
   }
-  .sd-meta { font-size: 12px; color: var(--mute); }
-  .sd-code { color: var(--accent); font-weight: 700; }
-  .sd-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 17px; font-weight: 700; margin: 4px 0; }
-  .sd-dir { font-size: 12px; font-weight: 700; margin: 4px 0 6px; }
-  .sd-tip { margin: 0; font-size: 14px; color: var(--mute); max-width: 62ch; }
-  .sd-jump {
-    min-height: 44px;
-    padding: 8px 16px;
-    border: 1px solid var(--line);
-    background: var(--surface-subtle);
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .sd-jump:hover { border-color: var(--ink); }
-  .cheat-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
-  @media (min-width: 640px) { .cheat-grid { grid-template-columns: repeat(3, 1fr); } }
-  .cheat-card { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 14px 16px; }
-  .cheat-head { display: flex; align-items: center; gap: 8px; font-family: "Plus Jakarta Sans", sans-serif; font-size: 12px; font-weight: 700; }
-  .cheat-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .cheat-term { font-size: 12px; font-weight: 600; margin-top: 6px; }
-  .cheat-tip { font-size: 12px; color: var(--mute); margin: 6px 0 0; line-height: 1.45; }
+  .tofro-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+  @media (min-width: 640px) { .tofro-grid { grid-template-columns: repeat(2, 1fr); } }
+  .card-box { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 18px; min-width: 0; }
 
-  /* Dedicated Currency Converter Page */
-  .two-col { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
-  @media (min-width: 1024px) { .two-col { grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; } }
-  .card-box { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 22px; }
-  .fx-rate-box {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    border-radius: 4px;
-    padding: 6px 12px;
-    font-size: 12px;
-  }
-  .fx-rate-input {
-    width: 64px;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 700;
-    padding: 2px;
-  }
-  .fx-rate-reset {
-    border: 0;
-    background: transparent;
-    color: var(--mute);
-    cursor: pointer;
-    min-width: 34px;
-    min-height: 34px;
-    border-radius: 4px;
-  }
-  .fx-rate-reset:hover { background: var(--surface-subtle); color: var(--ink); }
+  /* Currency & SOS Pages */
+  .two-col { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 22px; }
+  @media (min-width: 1024px) { .two-col { grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: start; } }
+  .fx-rate-box { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); border-radius: 4px; padding: 6px 12px; font-size: 12px; width: fit-content; }
+  .fx-rate-input { width: 64px; min-width: 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 14px; font-weight: 700; padding: 2px; }
+  .fx-rate-reset { border: 0; background: transparent; color: var(--mute); cursor: pointer; min-width: 34px; min-height: 34px; border-radius: 4px; }
   .fx-label { font-size: 12px; font-weight: 600; color: var(--mute); display: block; margin-bottom: 8px; }
-  .fx-io { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
-  .fx-input-wrap {
-    display: flex;
-    align-items: center;
-    border: 1px solid var(--line);
-    background: var(--surface-subtle);
-    border-radius: 4px;
-    padding: 0 14px;
-    min-height: 52px;
-  }
-  .fx-prefix { font-size: 14px; font-weight: 700; color: var(--mute); margin-right: 10px; }
-  .fx-input {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    color: var(--ink);
-    font-size: 24px;
-    font-weight: 700;
-    min-height: 52px;
-  }
-  .fx-swap {
-    min-width: 52px;
-    min-height: 52px;
-    border: 1px solid var(--line);
-    background: var(--surface-subtle);
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 18px;
-    font-weight: 700;
-  }
-  .fx-swap:hover { border-color: var(--ink); }
-  .fx-result-row {
-    margin-top: 18px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-  .fx-result { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 800; color: var(--accent); }
-  .fx-presets-title { font-size: 12px; font-weight: 600; color: var(--mute); margin-bottom: 10px; }
-  .fx-preset-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .fx-preset {
-    min-height: 42px;
-    padding: 8px 14px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-  }
+  .fx-io { display: flex; align-items: center; gap: 10px; }
+  .fx-input-wrap { flex: 1; min-width: 0; display: flex; align-items: center; border: 1px solid var(--line); background: var(--surface-subtle); border-radius: 4px; padding: 0 12px; min-height: 50px; }
+  .fx-prefix { font-size: 14px; font-weight: 700; color: var(--mute); margin-right: 8px; flex-shrink: 0; }
+  .fx-input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--ink); font-size: 22px; font-weight: 700; min-height: 50px; }
+  .fx-swap { min-width: 50px; min-height: 50px; flex-shrink: 0; border: 1px solid var(--line); background: var(--surface-subtle); border-radius: 4px; cursor: pointer; font-size: 18px; font-weight: 700; }
+  .fx-result-row { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .fx-result { font-size: 28px; font-weight: 800; color: var(--accent); }
+  .fx-preset-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 640px) { .fx-preset-row { grid-template-columns: repeat(3, 1fr); } }
+  .fx-preset { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left; }
   .fx-preset[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
   .fx-list { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
-  .fx-list-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 14px;
-  }
+  .fx-list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
   .fx-list-row:last-child { border-bottom: 0; padding-bottom: 0; }
-  .fx-ref-btn {
-    width: 100%;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 6px;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    background: transparent;
-    cursor: pointer;
-    font-size: 14px;
-  }
+  .fx-ref-btn { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 8px 6px; border: 0; border-bottom: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 14px; }
   .fx-ref-btn:last-child { border-bottom: 0; }
-  .fx-ref-btn:hover { background: var(--surface-subtle); }
 
-  /* Dedicated SOS Page */
-  .sos-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+  .sos-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
   @media (min-width: 640px) { .sos-grid { grid-template-columns: repeat(2, 1fr); } }
   .sos-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 18px 20px;
+    gap: 12px;
+    padding: 16px;
     border: 1px solid var(--line);
     border-radius: 6px;
     background: var(--surface);
     text-decoration: none;
-    min-height: 88px;
-    transition: border-color 0.15s;
+    min-height: 84px;
   }
-  .sos-card:hover { border-color: var(--ink); }
   .sos-card.priority { border-color: var(--danger); }
-  .sos-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 16px; }
-  .sos-sub { font-size: 12px; color: var(--mute); margin-top: 4px; }
-  .sos-phone { font-size: 15px; font-weight: 700; color: var(--accent); margin-top: 8px; }
-  .sos-card.priority .sos-phone { color: var(--danger); }
-  .sos-action {
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-    border-radius: 4px;
-    border: 1px solid var(--line);
-    display: grid;
-    place-items: center;
-    font-size: 16px;
-  }
   .sos-full { grid-column: 1 / -1; }
 
-  /* Left Slide-out Module Navigation Drawer */
-  .drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(4px);
-    display: none;
-  }
+  /* Left Slide-out Drawer */
+  .drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); display: none; }
   .drawer-backdrop.open { display: flex; }
-  .drawer-panel {
-    width: 100%;
-    max-width: 360px;
-    height: 100%;
-    overflow-y: auto;
-    background: var(--bg);
-    border-right: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-  }
-  .drawer-head {
-    height: 56px;
-    flex-shrink: 0;
-    padding: 0 20px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .drawer-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 14px; }
-  .drawer-close {
-    width: 44px;
-    height: 44px;
-    border: 1px solid transparent;
-    background: transparent;
-    border-radius: 4px;
-    font-size: 20px;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-  }
-  .drawer-close:hover { border-color: var(--line); }
-  .drawer-body {
-    flex: 1;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-  }
-  .drawer-nav {
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--surface);
-    overflow: hidden;
-  }
-  .drawer-mod-btn {
-    width: 100%;
-    min-height: 62px;
-    padding: 12px 16px;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    background: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    cursor: pointer;
-    text-align: left;
-  }
+  .drawer-panel { width: 86vw; max-width: 340px; height: 100%; overflow-y: auto; background: var(--bg); border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  .drawer-head { height: 56px; flex-shrink: 0; padding: 0 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .drawer-close { width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; cursor: pointer; display: grid; place-items: center; }
+  .drawer-body { flex: 1; padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+  .drawer-nav { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); overflow: hidden; }
+  .drawer-mod-btn { width: 100%; min-height: 58px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--line); background: transparent; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; text-align: left; }
   .drawer-mod-btn:last-child { border-bottom: 0; }
-  .drawer-mod-btn:hover { background: var(--surface-subtle); }
   .drawer-mod-btn[aria-current="page"] { background: var(--ink); color: var(--bg); }
   .drawer-mod-btn.is-sos[aria-current="page"] { background: var(--danger); color: #ffffff; }
-  .dm-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; font-weight: 700; display: block; }
-  .dm-sub { font-size: 12px; opacity: 0.72; display: block; margin-top: 2px; }
   .drawer-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .dday-btn {
-    min-height: 46px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--surface);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 4px 2px;
-  }
+  .dday-btn { min-height: 46px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 4px 2px; }
   .dday-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 28px 0 40px;
-    color: var(--mute);
-    font-size: 14px;
-  }
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
+  footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--mute); font-size: 13px; }
+  .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .heart { color: var(--accent); }
 </style>
 </head>
@@ -938,161 +540,78 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand-wrap">
-        <button type="button" class="burger-btn" id="drawerOpenBtn" aria-label="Open module navigation menu">
+        <button type="button" class="burger-btn" id="drawerOpenBtn" aria-label="Open menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
-        <button type="button" class="brand" id="brandHomeBtn">KL · DEC 11–15</button>
+        <button type="button" class="brand" id="brandHomeBtn">KL · 11–15 DEC</button>
       </div>
-      <nav class="topnav" aria-label="Primary modules">
+      <nav class="topnav" aria-label="Sections">
         <button type="button" class="topnav-btn" data-modnav="itinerary" aria-current="page">Itinerary</button>
         <button type="button" class="topnav-btn" data-modnav="transit">Rail Map</button>
         <button type="button" class="topnav-btn" data-modnav="currency">Currency</button>
         <button type="button" class="topnav-btn" data-modnav="sos">Emergency</button>
       </nav>
-      <button type="button" class="top-cta" id="concertJump">Concert Day</button>
+      <button type="button" class="theme-top-btn" id="themeToggleBtn" aria-label="Toggle theme">Theme</button>
     </div>
   </header>
 
   <main>
-    <!-- MODULE 1: TRIP ITINERARY -->
+    <!-- MODULE 1: ITINERARY -->
     <div id="page-itinerary" class="module-view is-active">
-      <section class="hero">
+      <section class="page-section" id="itinerary">
         <div class="container">
-          <div class="hero-grid">
+          <div class="itinerary-head">
             <div>
-              <div class="hero-meta">
-                <span>Kuala Lumpur, Malaysia</span>
-                <span aria-hidden="true">·</span>
-                <span>11 to 15 Dec</span>
-                <span aria-hidden="true">·</span>
-                <span>Star Suites, KLCC</span>
-              </div>
-              <h1>Kuala Lumpur &amp; BTS Concert Trip</h1>
-              <p class="hero-sub">
-                Five-day interactive travel schedule from KLIA arrival to Nasional Stadium Bukit Jalil. Tap any stop for transit notes, or switch modules from the top-left menu.
-              </p>
-              <div class="hero-actions">
-                <button type="button" class="btn-primary" id="heroConcertBtn">Concert Day Guide</button>
-                <button type="button" class="btn-outline" id="heroRailBtn">KL Rail Map</button>
-              </div>
+              <div style="font-size:12px;color:var(--mute)">Star Suites, KLCC · Check-in 15:00</div>
+              <h1 style="font-size:clamp(1.45rem,3vw,1.9rem);font-weight:800;letter-spacing:-0.025em">Kuala Lumpur Itinerary</h1>
             </div>
-
-            <div class="hero-visual" aria-label="Kuala Lumpur and BTS Concert twilight graphic">
-              <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <defs>
-                  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#0d0a1a"/>
-                    <stop offset="55%" stop-color="#211245"/>
-                    <stop offset="100%" stop-color="#09090b"/>
-                  </linearGradient>
-                  <radialGradient id="glow" cx="68%" cy="42%" r="48%">
-                    <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.45"/>
-                    <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
-                  </radialGradient>
-                </defs>
-                <rect width="800" height="450" fill="url(#sky)"/>
-                <rect width="800" height="450" fill="url(#glow)"/>
-                <g stroke="#a78bfa" stroke-opacity="0.32" stroke-width="1.5" fill="none">
-                  <line x1="120" y1="410" x2="290" y2="90"/>
-                  <line x1="680" y1="410" x2="510" y2="90"/>
-                  <rect x="492" y="130" width="22" height="280"/>
-                  <rect x="556" y="130" width="22" height="280"/>
-                  <line x1="514" y1="245" x2="556" y2="245" stroke-width="2"/>
-                  <polygon points="503,95 492,130 514,130"/>
-                  <polygon points="567,95 556,130 578,130"/>
-                  <circle cx="400" cy="310" r="140" stroke-opacity="0.18"/>
-                  <circle cx="400" cy="310" r="190" stroke-opacity="0.1"/>
-                </g>
-              </svg>
-              <div class="hero-caption">
-                <div class="hero-caption-kicker">Sun 13 Dec · Main Event</div>
-                <div class="hero-caption-title">Nasional Stadium, Bukit Jalil</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="facts-strip">
-            <div>
-              <div class="fact-label">Base Hotel</div>
-              <div class="fact-val">Star Suites, KLCC</div>
-            </div>
-            <div>
-              <div class="fact-label">Check-in Time</div>
-              <div class="fact-val mono">15:00 MYT</div>
-            </div>
-            <div>
-              <div class="fact-label">Concert Venue</div>
-              <div class="fact-val">Bukit Jalil Stadium</div>
-            </div>
-            <div>
-              <div class="fact-label">Trip Progress</div>
-              <div class="fact-val mono" id="globalProgress">0 / 25 stops</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="workspace" id="itinerary">
-        <div class="container">
-          <div class="workspace-toolbar">
-            <h2 class="toolbar-title">Daily Schedule</h2>
-            <div class="theme-switch" role="group" aria-label="Color theme">
-              <button type="button" class="theme-btn" id="themeLight" aria-pressed="false">Light</button>
-              <button type="button" class="theme-btn" id="themeDark" aria-pressed="false">Dark</button>
-            </div>
+            <span class="mono" style="font-size:12px;font-weight:600;color:var(--accent)" id="globalProgress">0 / 25 stops done</span>
           </div>
 
           <div class="layout-split">
             <nav class="day-rail" id="dayRail" role="tablist" aria-label="Trip days"></nav>
-            <div id="dayPanel" role="tabpanel" aria-live="polite"></div>
+            <div id="dayPanel" role="tabpanel" aria-live="polite" style="min-width:0"></div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- MODULE 2: KL LRT & MRT ROUTE MAP -->
+    <!-- MODULE 2: CONCERT ROUTE (TO & FRO) -->
     <div id="page-transit" class="module-view">
       <section class="page-section" aria-labelledby="transitHeading">
         <div class="container">
           <div class="page-header">
             <div>
               <button type="button" class="back-btn" data-back-itinerary>&larr; Back to Itinerary</button>
-              <div class="page-kicker">Base Station: KLCC (KJ10) · End-Terminus &amp; Inter-Station Times</div>
-              <h1 class="page-title" id="transitHeading">KL LRT &amp; MRT Route Map</h1>
-              <p class="page-sub">Shows exact train terminus signs to watch for at the platform and ride times from your KLCC base. Tap any station for details.</p>
+              <div class="page-kicker">KLCC (KJ10) &#8596; Bukit Jalil (SP21) · ~35 min total</div>
+              <h1 class="page-title" id="transitHeading">Concert Route · To &amp; Fro</h1>
             </div>
-            <div class="route-filters" id="routeFilters" role="group" aria-label="Highlight transit route">
-              <button type="button" class="rf-btn" data-rf="all" aria-pressed="true">All Lines</button>
-              <button type="button" class="rf-btn" data-rf="concert" aria-pressed="false">Concert Route</button>
-              <button type="button" class="rf-btn" data-rf="klcc" aria-pressed="false">KLCC &amp; Old KL</button>
-              <button type="button" class="rf-btn" data-rf="shopping" aria-pressed="false">Shopping</button>
+            <div class="dir-switch" id="dirSwitch" role="group" aria-label="Travel direction">
+              <button type="button" class="dir-btn" data-dir="going" aria-pressed="true">To Stadium (KLCC &rarr; BJ)</button>
+              <button type="button" class="dir-btn" data-dir="return" aria-pressed="false">Return (BJ &rarr; KLCC)</button>
             </div>
           </div>
           <div class="transit-legend">
-            <div class="leg-item"><span class="leg-swatch" style="background:#e11d48"></span><span>Kelana Jaya Line</span></div>
-            <div class="leg-item"><span class="leg-swatch" style="background:#ea580c"></span><span>Sri Petaling / Ampang Line</span></div>
-            <div class="leg-item"><span class="leg-swatch" style="background:#059669"></span><span>Kajang Line (MRT)</span></div>
-            <div class="leg-item"><span class="leg-interchange"></span><span>Interchange</span></div>
-            <div class="leg-item"><span class="leg-interchange" style="border-color:var(--accent);background:var(--accent)"></span><span>KLCC Base</span></div>
+            <div class="leg-item"><span class="leg-swatch" style="background:#e11d48"></span><span>Kelana Jaya Line (LRT 5)</span></div>
+            <div class="leg-item"><span class="leg-swatch" style="background:#ea580c"></span><span>Sri Petaling Line (LRT 4)</span></div>
           </div>
-          <div class="transit-mobile" id="transitMobile"></div>
           <div class="transit-desktop" id="transitDesktop"></div>
+          <div class="transit-mobile" id="transitMobile"></div>
           <div class="station-detail" id="stationDetail"></div>
-          <div class="cheat-grid" id="cheatGrid"></div>
+          <div class="tofro-grid" id="toFroGrid"></div>
         </div>
       </section>
     </div>
 
-    <!-- MODULE 3: MYR <-> INR CURRENCY CONVERTER -->
+    <!-- MODULE 3: CURRENCY CONVERTER -->
     <div id="page-currency" class="module-view">
       <section class="page-section" aria-labelledby="fxPageHeading">
         <div class="container">
           <div class="page-header">
             <div>
               <button type="button" class="back-btn" data-back-itinerary>&larr; Back to Itinerary</button>
-              <div class="page-kicker" id="fxSourceLabel">Malaysian Ringgit (MYR) · Indian Rupee (INR) · Offline fallback rate (&#8377;22.24)</div>
-              <h1 class="page-title" id="fxPageHeading">MYR &#8596; INR Currency Converter</h1>
-              <p class="page-sub">Quickly estimate food, RapidKL fares, chocolates, and concert merch prices in INR. Fetches live rates automatically on load and keeps 22.24 ready offline.</p>
+              <div class="page-kicker" id="fxSourceLabel">MYR &#8596; INR · Offline fallback (&#8377;22.24)</div>
+              <h1 class="page-title" id="fxPageHeading">Currency Converter</h1>
             </div>
             <div class="fx-rate-box">
               <label for="fxRateInput" class="mono">1 RM = &#8377;</label>
@@ -1102,7 +621,7 @@
           </div>
 
           <div class="two-col">
-            <div style="display:grid;gap:20px">
+            <div style="display:grid;gap:18px;min-width:0">
               <div class="card-box">
                 <label for="fxAmountInput" class="fx-label" id="fxInputLabel">Amount in MYR (RM)</label>
                 <div class="fx-io">
@@ -1113,28 +632,25 @@
                   <button type="button" class="fx-swap" id="fxSwap" aria-label="Swap MYR and INR">&#8644;</button>
                 </div>
                 <div class="fx-result-row">
-                  <span class="fx-label" style="margin:0" id="fxOutputLabel">Estimated INR</span>
+                  <span class="fx-label" style="margin:0" id="fxOutputLabel">INR Total</span>
                   <span class="fx-result mono" id="fxResult">&#8377;1,112</span>
                 </div>
               </div>
 
               <div>
-                <div class="fx-presets-title">Quick Food &amp; Shopping Amounts</div>
+                <div class="fx-label">Quick Amounts</div>
                 <div class="fx-preset-row" id="fxPresets"></div>
               </div>
 
               <div class="card-box">
-                <h2 style="font-size:16px;font-weight:700">Typical KL Trip Costs</h2>
+                <h2 style="font-size:16px;font-weight:700">Typical KL Prices</h2>
                 <ul class="fx-list" id="fxTypicalList"></ul>
               </div>
             </div>
 
             <div class="card-box">
-              <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px">
-                <div>
-                  <h2 style="font-size:16px;font-weight:700">Quick Reference Table</h2>
-                  <div style="font-size:12px;color:var(--mute);margin-top:2px">Tap any row to load into calculator</div>
-                </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px">
+                <h2 style="font-size:16px;font-weight:700">Conversion Table</h2>
                 <span class="mono" style="font-size:12px;color:var(--mute)" id="fxRefSub">1 RM = &#8377;22.24</span>
               </div>
               <div id="fxRefList" style="margin-top:4px"></div>
@@ -1144,7 +660,7 @@
       </section>
     </div>
 
-    <!-- MODULE 4: EMERGENCY & CONCERT SOS -->
+    <!-- MODULE 4: EMERGENCY CONTACTS -->
     <div id="page-sos" class="module-view">
       <section class="page-section" aria-labelledby="sosPageHeading">
         <div class="container">
@@ -1152,37 +668,33 @@
             <div>
               <button type="button" class="back-btn" data-back-itinerary>&larr; Back to Itinerary</button>
               <div class="page-kicker" style="color:var(--danger)">SOS · Kuala Lumpur · Star Suites, KLCC</div>
-              <h1 class="page-title" id="sosPageHeading">Emergency Contacts &amp; Concert Safety</h1>
-              <p class="page-sub">Tap any number to dial immediately from your phone, open the High Commission location in Google Maps, or review the post-concert return route to KLCC.</p>
+              <h1 class="page-title" id="sosPageHeading">Emergency Contacts</h1>
             </div>
           </div>
 
           <div class="two-col">
-            <div>
-              <h2 style="font-size:18px;font-weight:700">Direct Helplines &amp; Embassy</h2>
-              <div class="sos-grid" id="sosPageGrid"></div>
-            </div>
+            <div class="sos-grid" id="sosPageGrid"></div>
 
-            <div style="display:grid;gap:16px">
+            <div style="display:grid;gap:14px">
               <div class="card-box">
-                <div style="font-size:12px;color:var(--mute);font-weight:600">Hotel Base Reference</div>
-                <h3 style="font-size:18px;font-weight:700;margin-top:4px">Star Suites, KLCC</h3>
-                <p style="font-size:13px;color:var(--mute);margin:8px 0 0">
-                  18 Jalan Yap Kwan Seng, Kampung Baru, 50450 Kuala Lumpur · 5–8 min walk to KLCC LRT Station (KJ10). Keep a screenshot of the hotel address for Grab drivers after the show.
+                <div style="font-size:12px;color:var(--mute);font-weight:600">Hotel Address</div>
+                <h2 style="font-size:16px;font-weight:700;margin-top:4px">Star Suites, KLCC</h2>
+                <p style="font-size:12px;color:var(--mute);margin:6px 0 0">
+                  18 Jalan Yap Kwan Seng, Kampung Baru, 50450 Kuala Lumpur · 5–8 min walk to KLCC LRT (KJ10).
                 </p>
               </div>
               <div class="card-box">
-                <div style="font-size:12px;color:var(--accent);font-weight:600">Concert Night Transit Rule · Sun 13 Dec</div>
-                <h3 style="font-size:18px;font-weight:700;margin-top:4px">Getting Back From Bukit Jalil</h3>
-                <p style="font-size:13px;color:var(--mute);margin:10px 0 6px">
-                  <strong style="color:var(--ink)">1. To Stadium:</strong> KLCC (KJ10) toward <strong>Putra Heights</strong> &rarr; transfer at Masjid Jamek to LRT 4 toward <strong>Putra Heights</strong> (avoid Ampang trains) &rarr; Bukit Jalil (SP21).
+                <div style="font-size:12px;color:var(--accent);font-weight:600">Concert Return · Sun 13 Dec</div>
+                <h3 style="font-size:16px;font-weight:700;margin-top:4px">Bukit Jalil &rarr; KLCC by Rail</h3>
+                <p style="font-size:12px;color:var(--mute);margin:8px 0 4px">
+                  <strong style="color:var(--ink)">1. Bukit Jalil (SP21):</strong> Board LRT 4 toward <strong>Sentul Timur</strong> to Masjid Jamek (~24 min).
                 </p>
-                <p style="font-size:13px;color:var(--mute);margin:0 0 14px">
-                  <strong style="color:var(--ink)">2. Return to Hotel:</strong> Bukit Jalil (SP21) toward <strong>Sentul Timur</strong> &rarr; Masjid Jamek &rarr; LRT 5 toward <strong>Gombak</strong> to KLCC.
+                <p style="font-size:12px;color:var(--mute);margin:0 0 12px">
+                  <strong style="color:var(--ink)">2. Masjid Jamek:</strong> Switch inside gates to LRT 5 toward <strong>Gombak</strong> to KLCC (~6 min).
                 </p>
                 <div style="display:flex;flex-wrap:wrap;gap:8px">
-                  <button type="button" class="btn-primary" id="sosOpenMapBtn" style="min-height:40px;font-size:12px;padding:8px 14px">Open Rail Map &rarr;</button>
-                  <button type="button" class="btn-outline" id="sosOpenDay3Btn" style="min-height:40px;font-size:12px;padding:8px 14px">Day 03 Concert Prep</button>
+                  <button type="button" id="sosOpenMapBtn" style="min-height:40px;font-size:12px;padding:8px 14px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer">Concert Rail Map &rarr;</button>
+                  <button type="button" id="sosOpenDay3Btn" style="min-height:40px;font-size:12px;padding:8px 14px;border:1px solid var(--line);border-radius:4px;background:var(--surface-subtle);font-weight:600;cursor:pointer">Day 03 Plan</button>
                 </div>
               </div>
             </div>
@@ -1192,43 +704,43 @@
     </div>
   </main>
 
-  <!-- LEFT HAMBURGER MODULE DRAWER -->
-  <div class="drawer-backdrop" id="leftDrawer" role="dialog" aria-modal="true" aria-label="Trip module navigation">
+  <!-- LEFT HAMBURGER DRAWER -->
+  <div class="drawer-backdrop" id="leftDrawer" role="dialog" aria-modal="true" aria-label="Trip navigation">
     <aside class="drawer-panel">
       <div class="drawer-head">
-        <span class="drawer-title">KL · MODULES</span>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:14px">KL · 11–15 DEC</span>
         <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">&times;</button>
       </div>
       <div class="drawer-body">
-        <div style="display:grid;gap:22px">
+        <div style="display:grid;gap:20px">
           <div>
-            <div class="fx-presets-title">App Pages</div>
+            <div class="fx-label">Sections</div>
             <nav class="drawer-nav" id="drawerModules">
               <button type="button" class="drawer-mod-btn" data-dmod="itinerary" aria-current="page">
                 <span>
-                  <span class="dm-title"><span class="mono" style="font-size:11px;opacity:0.65;margin-right:6px">01</span>Trip Itinerary</span>
-                  <span class="dm-sub">5-day schedule &amp; BTS concert prep</span>
+                  <span style="font-weight:700;font-size:14px;display:block"><span class="mono" style="font-size:11px;opacity:0.65;margin-right:6px">01</span>Trip Itinerary</span>
+                  <span style="font-size:12px;opacity:0.72;display:block">11–15 Dec daily plan</span>
                 </span>
                 <span>&rarr;</span>
               </button>
               <button type="button" class="drawer-mod-btn" data-dmod="transit">
                 <span>
-                  <span class="dm-title"><span class="mono" style="font-size:11px;opacity:0.65;margin-right:6px">02</span>KL LRT &amp; MRT Route Map</span>
-                  <span class="dm-sub">KLCC KJ10 routes, times &amp; termini</span>
+                  <span style="font-weight:700;font-size:14px;display:block"><span class="mono" style="font-size:11px;opacity:0.65;margin-right:6px">02</span>Concert Rail Map</span>
+                  <span style="font-size:12px;opacity:0.72;display:block">KLCC &#8596; Bukit Jalil To &amp; Fro</span>
                 </span>
                 <span>&rarr;</span>
               </button>
               <button type="button" class="drawer-mod-btn" data-dmod="currency">
                 <span>
-                  <span class="dm-title"><span class="mono" style="font-size:11px;opacity:0.65;margin-right:6px">03</span>MYR &#8596; INR Converter</span>
-                  <span class="dm-sub">Live exchange rate &amp; trip budget</span>
+                  <span style="font-weight:700;font-size:14px;display:block"><span class="mono" style="font-size:11px;opacity:0.65;margin-right:6px">03</span>Currency Converter</span>
+                  <span style="font-size:12px;opacity:0.72;display:block">MYR &#8596; INR calculator</span>
                 </span>
                 <span>&rarr;</span>
               </button>
               <button type="button" class="drawer-mod-btn is-sos" data-dmod="sos">
                 <span>
-                  <span class="dm-title"><span class="mono" style="font-size:11px;opacity:0.65;margin-right:6px">04</span>Emergency &amp; Concert SOS</span>
-                  <span class="dm-sub">999, 112, Embassy &amp; Stadium guide</span>
+                  <span style="font-weight:700;font-size:14px;display:block"><span class="mono" style="font-size:11px;opacity:0.65;margin-right:6px">04</span>Emergency Contacts</span>
+                  <span style="font-size:12px;opacity:0.72;display:block">999, 112, Police &amp; Embassy</span>
                 </span>
                 <span>&rarr;</span>
               </button>
@@ -1236,16 +748,8 @@
           </div>
 
           <div>
-            <div class="fx-presets-title">Jump to Schedule Day</div>
+            <div class="fx-label">Trip Days</div>
             <div class="drawer-days" id="drawerDays"></div>
-          </div>
-        </div>
-
-        <div style="border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:12px;font-weight:600;color:var(--mute)">Appearance</span>
-          <div class="theme-switch" role="group" aria-label="Drawer appearance switch">
-            <button type="button" class="theme-btn" id="drawerThemeLight" aria-pressed="false">Light</button>
-            <button type="button" class="theme-btn" id="drawerThemeDark" aria-pressed="false">Dark</button>
           </div>
         </div>
       </div>
@@ -1261,12 +765,13 @@
 
 <script>
 (function(){
-  const DATA = {"meta":{"city":"Kuala Lumpur","dates":"11 to 15 Dec","hotel":"Star Suites, KLCC","checkIn":"3:00 PM","venue":"Nasional Stadium, Bukit Jalil","concertDate":"Sun 13 Dec","footerCredit":"Made & Planned with love by Palak"},"days":[{"id":0,"indexLabel":"01","date":"Fri 11 Dec","shortLabel":"Arrive","title":"Arrive, Chinatown and KLCC","summary":"KLIA arrival, Chinatown lunch, aquarium tunnel, and Petronas Towers after dark.","entries":[{"kind":"stop","time":"Morning","title":"Land at KLIA","detail":"Immigration, then KLIA Ekspres to KL Sentral (about 30 min) and a ride to KLCC (about 20 min). Adjust to your flight time.","area":"KLIA → KL Sentral"},{"kind":"stop","time":"10:30","title":"Drop bags at the hotel","detail":"Star Suites can hold your luggage until the 3 pm check-in.","area":"Star Suites, KLCC"},{"kind":"leg","mode":"Grab","label":"Grab, about 20 min"},{"kind":"stop","time":"11:20","title":"Central Market and Petaling Street","detail":"Souvenirs, local candies and lunch in Chinatown. Plan to finish around 1:15.","area":"Chinatown"},{"kind":"leg","mode":"Grab","label":"Grab, about 20 to 25 min"},{"kind":"stop","time":"3:00","title":"Check in and freshen up","detail":"Rest from 2 pm near the hotel, then check in at 3.","area":"Star Suites, KLCC"},{"kind":"leg","mode":"Walk","label":"Walk, 5 to 10 min"},{"kind":"stop","time":"4:00","title":"Aquaria KLCC","detail":"Underwater tunnel and aquarium, about 2 hours. Book tickets online to save money.","area":"KLCC"},{"kind":"stop","time":"6:00","title":"Petronas Towers and KLCC Park","detail":"Photos from outside and the fountain show after dark (check show times).","area":"KLCC Park"},{"kind":"stop","time":"7:30","title":"Dinner at Suria KLCC","detail":"Browse Kinokuniya for anime and manga, plus chocolate shops.","area":"Suria KLCC"}]},{"id":1,"indexLabel":"02","date":"Sat 12 Dec","shortLabel":"Old KL","title":"Batu Caves, Old KL and Night Food","summary":"Early temple steps, heritage Merdeka Square, sunset at KL Tower, and Jalan Alor.","entries":[{"kind":"leg","mode":"Grab","label":"Grab, 30 to 40 min (leave 7:45)"},{"kind":"stop","time":"8:30","title":"Batu Caves","detail":"272 steps and the giant golden statue. Go early to beat the heat and crowds. Done by about 10:45.","area":"Gombak"},{"kind":"leg","mode":"Grab","label":"Grab, 35 to 45 min"},{"kind":"stop","time":"11:30","title":"Merdeka Square area","detail":"Sultan Abdul Samad Building and Masjid Jamek (exterior). All within walking distance, until about 1:15.","area":"Old Kuala Lumpur"},{"kind":"stop","time":"1:15","title":"Lunch","detail":"Chinatown or Little India area.","area":"Central KL"},{"kind":"leg","mode":"Grab","label":"Grab, 20 to 30 min"},{"kind":"stop","time":"2:45","title":"Thean Hou Temple","detail":"Colourful six-tier Chinese temple. Stay about an hour.","area":"Robson Heights"},{"kind":"leg","mode":"Grab","label":"Grab to hotel, about 25 min"},{"kind":"stop","time":"4:30","title":"Rest at the hotel","detail":"Freshen up before the evening.","area":"Star Suites, KLCC"},{"kind":"leg","mode":"Grab","label":"Grab, 15 to 20 min"},{"kind":"stop","time":"6:00","title":"KL Tower","detail":"Sunset skyline views. Sunset is around 7 pm, so stay until about 7:45.","area":"Bukit Nanas"},{"kind":"leg","mode":"Grab","label":"Grab, about 15 min"},{"kind":"stop","time":"8:15","title":"Jalan Alor night food street","detail":"Street food for dinner. Back at the hotel by 10 pm (10 to 15 min).","area":"Bukit Bintang"}]},{"id":2,"indexLabel":"03","date":"Sun 13 Dec","shortLabel":"Concert","title":"BTS Concert Day","summary":"Dedicated concert schedule at Nasional Stadium, Bukit Jalil. Rest, hydrate, and enjoy the show.","isConcertDay":true,"entries":[{"kind":"stop","time":"Full day","title":"BTS concert at Nasional Stadium","detail":"Bukit Jalil. No other plans today. Rest, and travel to and from the venue as per your ticket timings.","area":"Bukit Jalil"}]},{"id":3,"indexLabel":"04","date":"Mon 14 Dec","shortLabel":"Shopping","title":"Skyline and Shopping Day","summary":"Merdeka 118 deck, Kwai Chai Hong murals, K-pop merch hubs, and Bukit Bintang.","entries":[{"kind":"stop","time":"9:15","title":"Breakfast","detail":"Then leave for Merdeka 118.","area":"KLCC"},{"kind":"leg","mode":"Grab","label":"Grab, 15 to 20 min"},{"kind":"stop","time":"10:00","title":"Merdeka 118 Observation Deck","detail":"Tallest tower in Malaysia. Check opening hours and book online.","area":"Warisan Merdeka"},{"kind":"leg","mode":"Walk","label":"Walk, 10 to 15 min"},{"kind":"stop","time":"11:30","title":"Kwai Chai Hong","detail":"Colourful heritage alley, then lunch in Chinatown.","area":"Petaling Street"},{"kind":"leg","mode":"Grab","label":"Grab, about 15 min"},{"kind":"stop","time":"1:30","title":"Sungei Wang Plaza","detail":"Cheap anime and K-pop merch.","area":"Bukit Bintang"},{"kind":"leg","mode":"Walk","label":"Short walk"},{"kind":"stop","time":"3:30","title":"Pavilion KL","detail":"Japanese candies and Tokyo Street.","area":"Bukit Bintang"},{"kind":"leg","mode":"Walk","label":"Walk, about 10 min"},{"kind":"stop","time":"5:30","title":"Low Yat Plaza","detail":"Figures, toys and hobby shops.","area":"Bukit Bintang"},{"kind":"stop","time":"6:30","title":"Bukit Bintang chocolates","detail":"Beryl's and other chocolate stops for gifts, then dinner.","area":"Bukit Bintang"},{"kind":"leg","mode":"Grab","label":"Grab to hotel, 10 to 15 min (8:00)"}]},{"id":4,"indexLabel":"05","date":"Tue 15 Dec","shortLabel":"Checkout","title":"Last Shopping and Checkout","summary":"Pack fragile merch, final Suria KLCC stop, hotel checkout, and KLIA Ekspres departure.","entries":[{"kind":"stop","time":"8:00","title":"Breakfast and packing","detail":"Keep fragile merch and chocolates in your cabin bag.","area":"Star Suites, KLCC"},{"kind":"stop","time":"10:00","title":"Last shopping at Suria KLCC","detail":"Final candies and chocolates. The mall opens at 10 am.","area":"Suria KLCC"},{"kind":"stop","time":"Checkout","title":"Check out","detail":"Confirm your hotel's checkout time.","area":"Star Suites, KLCC"},{"kind":"stop","time":"After","title":"Head to the airport","detail":"KLCC to KL Sentral, then KLIA Ekspres (about 1 hr 15 min total). Arrive 3 hours before your flight.","area":"KL Sentral → KLIA"}]}],"prep":[{"id":"prep-army-bomb","label":"ARMY Bomb + spare AAA batteries","note":"Verify pairing in Weverse Light Stick mode before leaving the hotel."},{"id":"prep-bag-ticket","label":"Digital ticket, passport & clear concert bag","note":"Check venue size limits; keep battery pack and essentials light."},{"id":"prep-lrt-tng","label":"Touch 'n Go card or LRT Sri Petaling token","note":"Take LRT to Bukit Jalil Station (SP21) directly outside Nasional Stadium to skip post-show Grab gridlock."},{"id":"prep-weather","label":"Compact poncho, earplugs & hydration","note":"KL December evenings can have sudden rain showers; bring a light foldable poncho instead of a long umbrella."}],"sos":[{"title":"Emergency (main)","subtitle":"Police, ambulance, fire and rescue","displayPhone":"999","telHref":"tel:999","priority":true},{"title":"Mobile emergency","subtitle":"Free from any mobile. Police, medical, fire, civil defence, maritime","displayPhone":"112","telHref":"tel:112","priority":true},{"title":"Jalan Tun Razak Police Station","subtitle":"Jalan Ampang, near Kampung Datuk Keramat. Open 24/7","displayPhone":"+60 3-2141 2314","telHref":"tel:+60321412314"},{"title":"High Commission of India","subtitle":"Embassy phone","displayPhone":"+60 12-602 0360","telHref":"tel:+60126020360"}],"embassy":{"title":"India High Commission address","address":"Level 1, Wisma HRIH Lotus, 442, Jalan Pahang, Setapak, 53000 Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia","mapUrl":"https://maps.google.com/?cid=8124922104761631972&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF"},"transitLines":[{"id":"kj","name":"Kelana Jaya Line (LRT 5)","shortName":"Kelana Jaya Line","terminusStart":"Gombak","terminusEnd":"Putra Heights","fromKlccTip":"From KLCC (KJ10), always board trains toward Putra Heights to reach Old KL, Chinatown & KL Sentral.","colorHex":"#E11D48","dotClass":"bg-rose-600 dark:bg-rose-500","borderClass":"border-rose-600 dark:border-rose-500","textClass":"text-rose-700 dark:text-rose-400","softBgClass":"bg-rose-50/90 dark:bg-rose-950/30"},{"id":"sp","name":"Sri Petaling / Ampang Line (LRT 4)","shortName":"Sri Petaling / Ampang Line","terminusStart":"Sentul Timur","terminusEnd":"Putra Heights","fromKlccTip":"At Masjid Jamek (SP7), board southbound toward Putra Heights (do NOT take Ampang branch trains).","colorHex":"#EA580C","dotClass":"bg-orange-600 dark:bg-orange-500","borderClass":"border-orange-600 dark:border-orange-500","textClass":"text-orange-700 dark:text-orange-400","softBgClass":"bg-orange-50/90 dark:bg-orange-950/30"},{"id":"kg","name":"Kajang Line (MRT 9)","shortName":"Kajang Line (MRT)","terminusStart":"Kwasa Damansara","terminusEnd":"Kajang","fromKlccTip":"From Pasar Seni (KG16), board eastbound toward Kajang for Merdeka 118 & Bukit Bintang.","colorHex":"#059669","dotClass":"bg-emerald-600 dark:bg-emerald-500","borderClass":"border-emerald-600 dark:border-emerald-500","textClass":"text-emerald-700 dark:text-emerald-400","softBgClass":"bg-emerald-50/90 dark:bg-emerald-950/30"}],"stations":[{"id":"klcc","code":"KJ10","name":"KLCC","lines":["kj"],"isBaseStation":true,"isKeyHighlight":true,"itineraryDayIndex":0,"itineraryLabel":"Base Station · Star Suites KLCC","timeFromKlcc":"0 min (Base)","boardDirection":"Platform 2 · Toward Putra Heights (city & transfers)","routeTip":"5–8 min walk from Star Suites, Suria KLCC, Aquaria, and Petronas Towers. Board trains signed \"Putra Heights\" for Masjid Jamek, Pasar Seni, and KL Sentral. (Opposite direction \"Gombak\" goes away from central KL.)"},{"id":"dang-wangi","code":"KJ12","name":"Dang Wangi","lines":["kj"],"itineraryDayIndex":1,"itineraryLabel":"Day 02 · Near KL Tower","timeFromKlcc":"~4 min (2 stops)","boardDirection":"From KLCC: Toward Putra Heights","routeTip":"2 stops south of KLCC via Kampung Baru. Closest LRT stop to Bukit Nanas / KL Tower (~12 min walk or quick Grab for sunset views)."},{"id":"masjid-jamek","code":"KJ13 / SP7","name":"Masjid Jamek","lines":["kj","sp"],"isInterchange":true,"isKeyHighlight":true,"itineraryDayIndex":1,"itineraryLabel":"Day 02 & 03 · Old KL & Concert Transfer","timeFromKlcc":"~6 min (3 stops)","boardDirection":"From KLCC: Toward Putra Heights · Transfer to SP7 Putra Heights","routeTip":"Merdeka Square & Sultan Abdul Samad Building are right outside. On BTS Concert Day, stay inside the paid fare gates and follow signs for Line 4 Sri Petaling → Putra Heights."},{"id":"pasar-seni","code":"KJ14 / KG16","name":"Pasar Seni","lines":["kj","kg"],"isInterchange":true,"itineraryDayIndex":0,"itineraryLabel":"Day 01 & 04 · Chinatown & MRT Link","timeFromKlcc":"~8 min (4 stops)","boardDirection":"From KLCC: Toward Putra Heights · MRT toward Kajang","routeTip":"Direct exit to Central Market, Petaling Street, and Kwai Chai Hong. Paid indoor walkway links Kelana Jaya LRT to MRT Kajang Line (board toward Kajang for Bukit Bintang)."},{"id":"kl-sentral","code":"KJ15","name":"KL Sentral","lines":["kj"],"itineraryDayIndex":4,"itineraryLabel":"Day 01 & 05 · Airport & Batu Caves Hub","timeFromKlcc":"~11 min (5 stops)","boardDirection":"From KLCC: Toward Putra Heights (Return: Toward Gombak)","routeTip":"Main rail hub: board KLIA Ekspres (~30 min non-stop to KLIA T1/T2) or KTM Komuter northbound to Batu Caves (~30 min). Returning to hotel, board LRT Line 5 toward Gombak."},{"id":"merdeka","code":"KG17 / SP8","name":"Merdeka · Plaza Rakyat","lines":["kg","sp"],"isInterchange":true,"itineraryDayIndex":3,"itineraryLabel":"Day 04 · Merdeka 118 Deck","timeFromKlcc":"~10–12 min (via Masjid Jamek or Pasar Seni)","boardDirection":"MRT toward Kajang · LRT SP toward Putra Heights","routeTip":"Walkable access to Merdeka 118 Observation Deck and Petaling Street. Covered pedestrian link connects MRT Merdeka (KG17) and LRT Plaza Rakyat (SP8)."},{"id":"bukit-bintang","code":"KG18A","name":"Bukit Bintang","lines":["kg"],"isKeyHighlight":true,"itineraryDayIndex":3,"itineraryLabel":"Day 02 & 04 · Shopping & Jalan Alor","timeFromKlcc":"~15 min by rail (or 15 min air-con skybridge walk)","boardDirection":"From Pasar Seni: MRT toward Kajang (Return: Kwasa Damansara)","routeTip":"Exit straight to Pavilion KL, Sungei Wang, Low Yat Plaza, Beryl’s chocolates, and Jalan Alor. Tip: from KLCC, you can also walk the covered air-conditioned KLCC–Bukit Bintang skybridge directly."},{"id":"bukit-jalil","code":"SP21","name":"Bukit Jalil","lines":["sp"],"isKeyHighlight":true,"itineraryDayIndex":2,"itineraryLabel":"Day 03 · BTS Concert Stadium","timeFromKlcc":"~32–38 min (incl. transfer)","boardDirection":"At Masjid Jamek: Board Line 4 toward Putra Heights (NOT Ampang)","routeTip":"Exits directly in front of Nasional Stadium Bukit Jalil. From KLCC: take LRT 5 (Putra Heights) 3 stops (~6 min) to Masjid Jamek, transfer to LRT 4 (Putra Heights) for 13 stops (~24 min). Return to hotel: board Sentul Timur → transfer at Masjid Jamek to Gombak."}]};
+  const DATA = {"meta":{"city":"Kuala Lumpur","dates":"11 to 15 Dec","hotel":"Star Suites, KLCC","checkIn":"3:00 PM","venue":"Nasional Stadium, Bukit Jalil","concertDate":"Sun 13 Dec","footerCredit":"Made & Planned with love by Palak"},"days":[{"id":0,"indexLabel":"01","date":"Fri 11 Dec","shortLabel":"Arrive","title":"Arrive, Chinatown and KLCC","summary":"KLIA arrival, Chinatown lunch, aquarium tunnel, and Petronas Towers after dark.","entries":[{"kind":"stop","time":"Morning","title":"Land at KLIA","detail":"Immigration, then KLIA Ekspres to KL Sentral (about 30 min) and a ride to KLCC (about 20 min). Adjust to your flight time.","area":"KLIA → KL Sentral"},{"kind":"stop","time":"10:30","title":"Drop bags at the hotel","detail":"Star Suites can hold your luggage until the 3 pm check-in.","area":"Star Suites, KLCC"},{"kind":"leg","mode":"Grab","label":"Grab, about 20 min"},{"kind":"stop","time":"11:20","title":"Central Market and Petaling Street","detail":"Souvenirs, local candies and lunch in Chinatown. Plan to finish around 1:15.","area":"Chinatown"},{"kind":"leg","mode":"Grab","label":"Grab, about 20 to 25 min"},{"kind":"stop","time":"3:00","title":"Check in and freshen up","detail":"Rest from 2 pm near the hotel, then check in at 3.","area":"Star Suites, KLCC"},{"kind":"leg","mode":"Walk","label":"Walk, 5 to 10 min"},{"kind":"stop","time":"4:00","title":"Aquaria KLCC","detail":"Underwater tunnel and aquarium, about 2 hours. Book tickets online to save money.","area":"KLCC"},{"kind":"stop","time":"6:00","title":"Petronas Towers and KLCC Park","detail":"Photos from outside and the fountain show after dark (check show times).","area":"KLCC Park"},{"kind":"stop","time":"7:30","title":"Dinner at Suria KLCC","detail":"Browse Kinokuniya for anime and manga, plus chocolate shops.","area":"Suria KLCC"}]},{"id":1,"indexLabel":"02","date":"Sat 12 Dec","shortLabel":"Old KL","title":"Batu Caves, Old KL and Night Food","summary":"Early temple steps, heritage Merdeka Square, sunset at KL Tower, and Jalan Alor.","entries":[{"kind":"leg","mode":"Grab","label":"Grab, 30 to 40 min (leave 7:45)"},{"kind":"stop","time":"8:30","title":"Batu Caves","detail":"272 steps and the giant golden statue. Go early to beat the heat and crowds. Done by about 10:45.","area":"Gombak"},{"kind":"leg","mode":"Grab","label":"Grab, 35 to 45 min"},{"kind":"stop","time":"11:30","title":"Merdeka Square area","detail":"Sultan Abdul Samad Building and Masjid Jamek (exterior). All within walking distance, until about 1:15.","area":"Old Kuala Lumpur"},{"kind":"stop","time":"1:15","title":"Lunch","detail":"Chinatown or Little India area.","area":"Central KL"},{"kind":"leg","mode":"Grab","label":"Grab, 20 to 30 min"},{"kind":"stop","time":"2:45","title":"Thean Hou Temple","detail":"Colourful six-tier Chinese temple. Stay about an hour.","area":"Robson Heights"},{"kind":"leg","mode":"Grab","label":"Grab to hotel, about 25 min"},{"kind":"stop","time":"4:30","title":"Rest at the hotel","detail":"Freshen up before the evening.","area":"Star Suites, KLCC"},{"kind":"leg","mode":"Grab","label":"Grab, 15 to 20 min"},{"kind":"stop","time":"6:00","title":"KL Tower","detail":"Sunset skyline views. Sunset is around 7 pm, so stay until about 7:45.","area":"Bukit Nanas"},{"kind":"leg","mode":"Grab","label":"Grab, about 15 min"},{"kind":"stop","time":"8:15","title":"Jalan Alor night food street","detail":"Street food for dinner. Back at the hotel by 10 pm (10 to 15 min).","area":"Bukit Bintang"}]},{"id":2,"indexLabel":"03","date":"Sun 13 Dec","shortLabel":"Concert","title":"BTS Concert Day","summary":"Dedicated concert schedule at Nasional Stadium, Bukit Jalil. Rest, hydrate, and enjoy the show.","isConcertDay":true,"entries":[{"kind":"stop","time":"Full day","title":"BTS concert at Nasional Stadium","detail":"Bukit Jalil. No other plans today. Rest, and travel to and from the venue as per your ticket timings.","area":"Bukit Jalil"}]},{"id":3,"indexLabel":"04","date":"Mon 14 Dec","shortLabel":"Shopping","title":"Skyline and Shopping Day","summary":"Merdeka 118 deck, Kwai Chai Hong murals, K-pop merch hubs, and Bukit Bintang.","entries":[{"kind":"stop","time":"9:15","title":"Breakfast","detail":"Then leave for Merdeka 118.","area":"KLCC"},{"kind":"leg","mode":"Grab","label":"Grab, 15 to 20 min"},{"kind":"stop","time":"10:00","title":"Merdeka 118 Observation Deck","detail":"Tallest tower in Malaysia. Check opening hours and book online.","area":"Warisan Merdeka"},{"kind":"leg","mode":"Walk","label":"Walk, 10 to 15 min"},{"kind":"stop","time":"11:30","title":"Kwai Chai Hong","detail":"Colourful heritage alley, then lunch in Chinatown.","area":"Petaling Street"},{"kind":"leg","mode":"Grab","label":"Grab, about 15 min"},{"kind":"stop","time":"1:30","title":"Sungei Wang Plaza","detail":"Cheap anime and K-pop merch.","area":"Bukit Bintang"},{"kind":"leg","mode":"Walk","label":"Short walk"},{"kind":"stop","time":"3:30","title":"Pavilion KL","detail":"Japanese candies and Tokyo Street.","area":"Bukit Bintang"},{"kind":"leg","mode":"Walk","label":"Walk, about 10 min"},{"kind":"stop","time":"5:30","title":"Low Yat Plaza","detail":"Figures, toys and hobby shops.","area":"Bukit Bintang"},{"kind":"stop","time":"6:30","title":"Bukit Bintang chocolates","detail":"Beryl's and other chocolate stops for gifts, then dinner.","area":"Bukit Bintang"},{"kind":"leg","mode":"Grab","label":"Grab to hotel, 10 to 15 min (8:00)"}]},{"id":4,"indexLabel":"05","date":"Tue 15 Dec","shortLabel":"Checkout","title":"Last Shopping and Checkout","summary":"Pack fragile merch, final Suria KLCC stop, hotel checkout, and KLIA Ekspres departure.","entries":[{"kind":"stop","time":"8:00","title":"Breakfast and packing","detail":"Keep fragile merch and chocolates in your cabin bag.","area":"Star Suites, KLCC"},{"kind":"stop","time":"10:00","title":"Last shopping at Suria KLCC","detail":"Final candies and chocolates. The mall opens at 10 am.","area":"Suria KLCC"},{"kind":"stop","time":"Checkout","title":"Check out","detail":"Confirm your hotel's checkout time.","area":"Star Suites, KLCC"},{"kind":"stop","time":"After","title":"Head to the airport","detail":"KLCC to KL Sentral, then KLIA Ekspres (about 1 hr 15 min total). Arrive 3 hours before your flight.","area":"KL Sentral → KLIA"}]}],"prep":[{"id":"prep-army-bomb","label":"ARMY Bomb + spare AAA batteries","note":"Verify pairing in Weverse Light Stick mode before leaving the hotel."},{"id":"prep-bag-ticket","label":"Digital ticket, passport & clear concert bag","note":"Check venue size limits; keep battery pack and essentials light."},{"id":"prep-lrt-tng","label":"Touch 'n Go card or LRT Sri Petaling token","note":"Take LRT to Bukit Jalil Station (SP21) directly outside Nasional Stadium to skip post-show Grab gridlock."},{"id":"prep-weather","label":"Compact poncho, earplugs & hydration","note":"KL December evenings can have sudden rain showers; bring a light foldable poncho instead of a long umbrella."}],"sos":[{"title":"Emergency (main)","subtitle":"Police, ambulance, fire and rescue","displayPhone":"999","telHref":"tel:999","priority":true},{"title":"Mobile emergency","subtitle":"Free from any mobile. Police, medical, fire, civil defence, maritime","displayPhone":"112","telHref":"tel:112","priority":true},{"title":"Jalan Tun Razak Police Station","subtitle":"Jalan Ampang, near Kampung Datuk Keramat. Open 24/7","displayPhone":"+60 3-2141 2314","telHref":"tel:+60321412314"},{"title":"High Commission of India","subtitle":"Embassy phone","displayPhone":"+60 12-602 0360","telHref":"tel:+60126020360"}],"embassy":{"title":"India High Commission address","address":"Level 1, Wisma HRIH Lotus, 442, Jalan Pahang, Setapak, 53000 Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia","mapUrl":"https://maps.google.com/?cid=8124922104761631972&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF"},"concertStations":[{"id":"klcc","code":"KJ10","name":"KLCC","lineLabel":"LRT 5 · Kelana Jaya Line","colorHex":"#E11D48","goingSign":"Board toward Putra Heights","returnSign":"Final stop · Exit to Suria KLCC","goingTip":"5–8 min walk from Star Suites KLCC. Ride 3 stops (~6 min via Kampung Baru & Dang Wangi) to Masjid Jamek.","returnTip":"Exit toward Jalan Ampang / Avenue K; 5–8 min walk back to Star Suites KLCC."},{"id":"masjid-jamek","code":"KJ13 ↔ SP7","name":"Masjid Jamek","lineLabel":"Transfer Hub · LRT 5 ↔ LRT 4","colorHex":"#EA580C","goingSign":"Switch to LRT 4 · Toward Putra Heights (NOT Ampang)","returnSign":"Switch to LRT 5 · Toward Gombak","goingTip":"Stay inside paid fare gates. Follow orange signs for Sri Petaling Line → Putra Heights. Skip Ampang branch trains.","returnTip":"Stay inside paid fare gates. Follow pink/rose signs for Kelana Jaya Line → Gombak (3 stops to KLCC)."},{"id":"bukit-jalil","code":"SP21","name":"Bukit Jalil","lineLabel":"LRT 4 · Sri Petaling Line","colorHex":"#EA580C","goingSign":"Final stop · Exit to Nasional Stadium","returnSign":"Board toward Sentul Timur","goingTip":"Station exits directly in front of Nasional Stadium Bukit Jalil (~24 min · 13 stops from Masjid Jamek).","returnTip":"Expect post-show queues. Have Touch n Go / token ready; board toward Sentul Timur to Masjid Jamek (~24 min)."}],"concertLegs":{"going":[{"from":"KLCC (KJ10)","to":"Masjid Jamek (KJ13)","line":"Kelana Jaya Line","colorHex":"#E11D48","sign":"Putra Heights","time":"~6 min · 3 stops"},{"from":"Masjid Jamek (SP7)","to":"Bukit Jalil (SP21)","line":"Sri Petaling Line","colorHex":"#EA580C","sign":"Putra Heights (avoid Ampang)","time":"~24 min · 13 stops"}],"return":[{"from":"Bukit Jalil (SP21)","to":"Masjid Jamek (SP7)","line":"Sri Petaling Line","colorHex":"#EA580C","sign":"Sentul Timur","time":"~24 min · 13 stops"},{"from":"Masjid Jamek (KJ13)","to":"KLCC (KJ10)","line":"Kelana Jaya Line","colorHex":"#E11D48","sign":"Gombak","time":"~6 min · 3 stops"}]}};
   const LS_DONE = "klDone";
   const LS_PREP = "klConcertPrep";
   const LS_THEME = "klTheme";
   let activeMod = "itinerary";
   let curDay = 0;
+  let curTheme = "light";
   let done = {};
   let prepDone = {};
   try { done = JSON.parse(localStorage.getItem(LS_DONE) || "{}"); } catch(e) {}
@@ -1276,10 +781,10 @@
   function savePrep() { try { localStorage.setItem(LS_PREP, JSON.stringify(prepDone)); } catch(e) {} }
 
   function applyTheme(mode) {
+    curTheme = mode;
     const isDark = mode === "dark";
     document.documentElement.classList.toggle("dark", isDark);
-    ["themeLight", "drawerThemeLight"].forEach(function(id){ document.getElementById(id).setAttribute("aria-pressed", String(!isDark)); });
-    ["themeDark", "drawerThemeDark"].forEach(function(id){ document.getElementById(id).setAttribute("aria-pressed", String(isDark)); });
+    document.getElementById("themeToggleBtn").textContent = isDark ? "Light" : "Dark";
     try { localStorage.setItem(LS_THEME, mode); } catch(e) {}
   }
 
@@ -1287,8 +792,9 @@
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
 
-  ["themeLight", "drawerThemeLight"].forEach(function(id){ document.getElementById(id).addEventListener("click", function(){ applyTheme("light"); }); });
-  ["themeDark", "drawerThemeDark"].forEach(function(id){ document.getElementById(id).addEventListener("click", function(){ applyTheme("dark"); }); });
+  document.getElementById("themeToggleBtn").addEventListener("click", function(){
+    applyTheme(curTheme === "dark" ? "light" : "dark");
+  });
 
   function getStops(dayIndex) {
     return DATA.days[dayIndex].entries.filter(function(x){ return x.kind === "stop"; });
@@ -1303,7 +809,7 @@
       total += s.length;
       completed += countDayDone(i);
     });
-    document.getElementById("globalProgress").textContent = completed + " / " + total + " stops";
+    document.getElementById("globalProgress").textContent = completed + " / " + total + " stops done";
   }
 
   function renderRail() {
@@ -1311,15 +817,16 @@
     const items = DATA.days.map(function(d, i){
       const total = getStops(i).length;
       const c = countDayDone(i);
+      const shortDt = d.date.replace(/^(Fri|Sat|Sun|Mon|Tue)\s/, "");
       return '<button type="button" class="day-tab' + (d.isConcertDay ? ' is-concert' : '') + '" role="tab" aria-selected="' + (curDay === i) + '" data-day="' + i + '">' +
         '<span class="tab-main"><span class="tab-num mono">' + d.indexLabel + '</span><span class="tab-name">' + d.shortLabel + '</span></span>' +
-        '<span class="tab-sub mono">' + c + '/' + total + ' · ' + d.date + '</span>' +
+        '<span class="tab-sub mono">' + shortDt + ' (' + c + '/' + total + ')</span>' +
       '</button>';
     });
     items.push(
       '<button type="button" class="day-tab" data-open-sos="1">' +
-        '<span class="tab-main"><span class="tab-num mono" style="color:var(--danger);font-weight:700;opacity:1">SOS</span><span class="tab-name">Emergency Page</span></span>' +
-        '<span class="tab-sub">999 · 112 · Embassy</span>' +
+        '<span class="tab-main"><span class="tab-num mono" style="color:var(--danger);font-weight:700;opacity:1">SOS</span><span class="tab-name">Help</span></span>' +
+        '<span class="tab-sub">999 · 112</span>' +
       '</button>'
     );
     rail.innerHTML = items.join("");
@@ -1342,7 +849,7 @@
 
     const rows = d.entries.map(function(entry){
       if (entry.kind === "leg") {
-        return '<li class="leg-row"><span class="mono">' + entry.mode + '</span><span aria-hidden="true">&rarr;</span><span>' + entry.label + '</span></li>';
+        return '<li class="leg-row"><span class="mono" style="font-weight:600;color:var(--ink)">' + entry.mode + '</span><span aria-hidden="true">&rarr;</span><span>' + entry.label + '</span></li>';
       }
       stopCounter++;
       const id = curDay + "-" + stopCounter;
@@ -1350,8 +857,8 @@
       return '<li class="stop-row' + (isDone ? ' done' : '') + '" data-stop-id="' + id + '">' +
         '<div class="stop-head-wrap">' +
           '<button type="button" class="stop-trigger" aria-expanded="false">' +
-            '<span class="stop-time mono">' + entry.time + '</span>' +
-            '<span><span class="stop-title">' + entry.title + '</span>' + (entry.area ? '<span class="stop-area">' + entry.area + '</span>' : '') + '</span>' +
+            '<span class="stop-main"><span class="stop-time mono">' + entry.time + '</span>' +
+            '<span><span class="stop-title">' + entry.title + '</span>' + (entry.area ? '<span class="stop-area">' + entry.area + '</span>' : '') + '</span></span>' +
             '<span class="chev" aria-hidden="true">&#9662;</span>' +
           '</button>' +
           '<div class="chk-wrap"><button type="button" class="chk-btn" aria-label="Mark ' + entry.title + ' as done" aria-pressed="' + isDone + '">' + (isDone ? '&#10003;' : '') + '</button></div>' +
@@ -1362,25 +869,26 @@
 
     let concertHtml = "";
     if (d.isConcertDay) {
-      concertHtml = '<div class="concert-box">' +
-        '<h3>Concert Day Essentials · Bukit Jalil</h3>' +
-        '<p>LRT Sri Petaling Line stops at Bukit Jalil Station (SP21) directly outside Nasional Stadium.</p>' +
-        '<ul class="prep-list">' +
+      concertHtml =
+        '<div class="card-box" style="margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">' +
+          '<div><div style="font-size:12px;color:var(--accent);font-weight:700">Nasional Stadium · Bukit Jalil</div><div style="font-weight:700;font-size:15px">LRT Sri Petaling Line · SP21</div></div>' +
+          '<button type="button" id="concertRouteBtn" style="min-height:40px;padding:8px 14px;border:0;border-radius:4px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;cursor:pointer">Rail Route (To &amp; Fro) &rarr;</button>' +
+        '</div>' +
+        '<div class="concert-box"><h3>Concert Day Checklist</h3><ul class="prep-list">' +
           DATA.prep.map(function(item){
             const isChecked = !!prepDone[item.id];
             return '<li class="prep-item' + (isChecked ? ' done' : '') + '" data-prep-id="' + item.id + '">' +
               '<button type="button" class="prep-chk" aria-label="Toggle ' + item.label + '" aria-pressed="' + isChecked + '">' + (isChecked ? '&#10003;' : '') + '</button>' +
-              '<div><span class="prep-label">' + item.label + '</span><span class="prep-note">' + item.note + '</span></div>' +
+              '<div style="min-width:0"><span class="prep-label">' + item.label + '</span><span class="prep-note">' + item.note + '</span></div>' +
             '</li>';
           }).join("") +
-        '</ul>' +
-      '</div>';
+        '</ul></div>';
     }
 
     const pct = total ? Math.round((completed / total) * 100) : 0;
     panel.innerHTML =
-      '<div class="panel-header"><div class="panel-kicker">Day ' + d.indexLabel + ' · ' + d.date + '</div><h3 class="panel-title">' + d.title + '</h3><p class="panel-summary">' + d.summary + '</p></div>' +
-      '<div class="prog-row"><div class="prog-track"><div class="prog-fill" style="width:' + pct + '%"></div></div><span class="prog-label mono">' + completed + ' of ' + total + ' done</span><button type="button" class="reset-btn" id="resetDay">Reset</button></div>' +
+      '<div class="panel-header"><div class="panel-kicker">Day ' + d.indexLabel + ' · ' + d.date + '</div><h2 class="panel-title">' + d.title + '</h2><p class="panel-summary">' + d.summary + '</p></div>' +
+      '<div class="prog-row"><div class="prog-track"><div class="prog-fill" style="width:' + pct + '%"></div></div><span class="prog-label mono">' + completed + '/' + total + '</span><button type="button" class="reset-btn" id="resetDay">Reset</button></div>' +
       '<ol class="timeline">' + rows + '</ol>' +
       '<div class="complete-banner' + (completed === total && total > 0 ? ' show' : '') + '">Day complete. Borahae!</div>' +
       concertHtml;
@@ -1389,14 +897,14 @@
   function renderSosPage() {
     const cards = DATA.sos.map(function(c){
       return '<a class="sos-card' + (c.priority ? ' priority' : '') + '" href="' + c.telHref + '">' +
-        '<div><div class="sos-title">' + c.title + '</div><div class="sos-sub">' + c.subtitle + '</div><div class="sos-phone mono">' + c.displayPhone + '</div></div>' +
-        '<span class="sos-action" aria-hidden="true">&#9742;</span>' +
+        '<div style="min-width:0"><div style="font-weight:700;font-size:15px">' + c.title + '</div><div style="font-size:12px;color:var(--mute);margin-top:3px">' + c.subtitle + '</div><div class="mono" style="font-size:14px;font-weight:700;margin-top:6px;color:' + (c.priority ? 'var(--danger)' : 'var(--accent)') + '">' + c.displayPhone + '</div></div>' +
+        '<span style="width:44px;height:44px;flex-shrink:0;border:1px solid var(--line);border-radius:4px;display:grid;place-items:center">&#9742;</span>' +
       '</a>';
     }).join("");
     document.getElementById("sosPageGrid").innerHTML = cards +
       '<a class="sos-card sos-full" href="' + DATA.embassy.mapUrl + '" target="_blank" rel="noopener noreferrer">' +
-        '<div><div class="sos-title">' + DATA.embassy.title + '</div><div class="sos-sub">' + DATA.embassy.address + '</div><div class="sos-phone">Open in Google Maps</div></div>' +
-        '<span class="sos-action" aria-hidden="true">&#8599;</span>' +
+        '<div style="min-width:0"><div style="font-weight:700;font-size:15px">' + DATA.embassy.title + '</div><div style="font-size:12px;color:var(--mute);margin-top:3px">' + DATA.embassy.address + '</div><div style="font-size:12px;font-weight:600;color:var(--accent);margin-top:6px">Open in Google Maps</div></div>' +
+        '<span style="width:44px;height:44px;flex-shrink:0;border:1px solid var(--line);border-radius:4px;display:grid;place-items:center">&#8599;</span>' +
       '</a>';
   }
 
@@ -1425,10 +933,7 @@
   }
 
   document.getElementById("dayRail").addEventListener("click", function(e){
-    if (e.target.closest("[data-open-sos]")) {
-      switchModule("sos");
-      return;
-    }
+    if (e.target.closest("[data-open-sos]")) { switchModule("sos"); return; }
     const btn = e.target.closest("[data-day]");
     if (btn) {
       curDay = Number(btn.dataset.day);
@@ -1440,6 +945,7 @@
   });
 
   document.getElementById("dayPanel").addEventListener("click", function(e){
+    if (e.target.closest("#concertRouteBtn")) { switchModule("transit"); return; }
     if (e.target.closest("#resetDay")) {
       Object.keys(done).forEach(function(k){ if (k.indexOf(curDay + "-") === 0) delete done[k]; });
       saveDone();
@@ -1450,8 +956,7 @@
     }
     const prepBtn = e.target.closest(".prep-chk");
     if (prepBtn) {
-      const li = prepBtn.closest("[data-prep-id]");
-      const pid = li.dataset.prepId;
+      const pid = prepBtn.closest("[data-prep-id]").dataset.prepId;
       prepDone[pid] = !prepDone[pid];
       if (!prepDone[pid]) delete prepDone[pid];
       savePrep();
@@ -1460,8 +965,7 @@
     }
     const chkBtn = e.target.closest(".chk-btn");
     if (chkBtn) {
-      const li = chkBtn.closest("[data-stop-id]");
-      const sid = li.dataset.stopId;
+      const sid = chkBtn.closest("[data-stop-id]").dataset.stopId;
       done[sid] = !done[sid];
       if (!done[sid]) delete done[sid];
       saveDone();
@@ -1479,205 +983,81 @@
   });
 
   document.getElementById("brandHomeBtn").addEventListener("click", function(){ switchModule("itinerary"); });
-  document.querySelectorAll("[data-modnav]").forEach(function(b){
-    b.addEventListener("click", function(){ switchModule(b.dataset.modnav); });
-  });
-  document.querySelectorAll("[data-back-itinerary]").forEach(function(b){
-    b.addEventListener("click", function(){ switchModule("itinerary"); });
-  });
-  document.getElementById("concertJump").addEventListener("click", function(){
-    switchModule("itinerary", 2, true);
-    setTimeout(function(){ document.getElementById("itinerary").scrollIntoView({ behavior: "smooth" }); }, 20);
-  });
-  document.getElementById("heroConcertBtn").addEventListener("click", function(){
-    switchModule("itinerary", 2, true);
-    document.getElementById("itinerary").scrollIntoView({ behavior: "smooth" });
-  });
-  document.getElementById("heroRailBtn").addEventListener("click", function(){ switchModule("transit"); });
+  document.querySelectorAll("[data-modnav]").forEach(function(b){ b.addEventListener("click", function(){ switchModule(b.dataset.modnav); }); });
+  document.querySelectorAll("[data-back-itinerary]").forEach(function(b){ b.addEventListener("click", function(){ switchModule("itinerary"); }); });
   document.getElementById("sosOpenMapBtn").addEventListener("click", function(){ switchModule("transit"); });
   document.getElementById("sosOpenDay3Btn").addEventListener("click", function(){ switchModule("itinerary", 2); });
 
-  let routeFilter = "all";
-  let selectedStationId = "bukit-jalil";
-
-  function isStationHighlighted(st) {
-    if (routeFilter === "all") return true;
-    if (routeFilter === "concert") return ["klcc", "masjid-jamek", "bukit-jalil"].indexOf(st.id) >= 0;
-    if (routeFilter === "klcc") return ["klcc", "dang-wangi", "masjid-jamek", "pasar-seni", "kl-sentral"].indexOf(st.id) >= 0;
-    if (routeFilter === "shopping") return ["klcc", "pasar-seni", "merdeka", "bukit-bintang"].indexOf(st.id) >= 0;
-    return true;
-  }
+  let routeDir = "going";
+  let selectedStationId = "masjid-jamek";
 
   function renderTransit() {
-    const groups = [
-      {
-        id: "kj",
-        title: "Kelana Jaya Line (LRT 5)",
-        dir: "Catch train toward: Putra Heights (Southbound)",
-        ret: "Return to KLCC: Catch toward Gombak",
-        color: "#e11d48",
-        segs: [
-          { id: "klcc", time: "~4 min", detail: "2 stops (via Kampung Baru)" },
-          { id: "dang-wangi", time: "~2 min", detail: "1 stop" },
-          { id: "masjid-jamek", time: "~2 min", detail: "1 stop" },
-          { id: "pasar-seni", time: "~3 min", detail: "1 stop" },
-          { id: "kl-sentral" }
-        ]
-      },
-      {
-        id: "sp",
-        title: "Sri Petaling / Ampang Line (LRT 4)",
-        dir: "Catch train toward: Putra Heights (avoid Ampang branch)",
-        ret: "Return after concert: Catch toward Sentul Timur",
-        color: "#ea580c",
-        segs: [
-          { id: "masjid-jamek", time: "~2 min", detail: "1 stop" },
-          { id: "merdeka", time: "~22 min", detail: "12 stops (via Hang Tuah & Chan Sow Lin)" },
-          { id: "bukit-jalil" }
-        ]
-      },
-      {
-        id: "kg",
-        title: "Kajang Line (MRT 9)",
-        dir: "Catch train toward: Kajang (Eastbound)",
-        ret: "Return west: Catch toward Kwasa Damansara",
-        color: "#059669",
-        segs: [
-          { id: "pasar-seni", time: "~2 min", detail: "1 stop" },
-          { id: "merdeka", time: "~3 min", detail: "1 stop" },
-          { id: "bukit-bintang" }
-        ]
-      }
-    ];
-
-    const visibleGroups = groups.filter(function(g){
-      if (routeFilter === "concert") return g.id === "kj" || g.id === "sp";
-      if (routeFilter === "klcc") return g.id === "kj";
-      if (routeFilter === "shopping") return g.id === "kg";
-      return true;
-    });
-
-    document.getElementById("transitMobile").innerHTML = visibleGroups.map(function(g){
-      const rows = g.segs.map(function(seg, idx){
-        const st = DATA.stations.find(function(x){ return x.id === seg.id; });
-        if (!st) return "";
-        const isLast = idx === g.segs.length - 1;
-        const dim = !isStationHighlighted(st);
-        const active = selectedStationId === st.id;
-        let dotHtml = '<span class="v-dot" style="background:' + g.color + '"></span>';
-        if (st.isBaseStation) {
-          dotHtml = '<span class="v-dot-ring" style="border-color:var(--accent)"><i style="background:var(--accent)"></i></span>';
-        } else if (st.isInterchange) {
-          dotHtml = '<span class="v-dot-ring"><i style="background:' + g.color + '"></i></span>';
-        }
-        return '<li class="v-stop' + (dim ? ' dim' : '') + '">' +
-          (idx > 0 ? '<span class="v-spine-top" style="background:' + g.color + '"></span>' : '') +
-          (!isLast ? '<span class="v-spine-bot" style="background:' + g.color + '"></span>' : '') +
-          dotHtml +
-          '<button type="button" class="v-btn" data-st="' + st.id + '" aria-pressed="' + active + '">' +
-            '<span><span class="v-name">' + st.name + (st.isBaseStation ? '<span class="v-base mono">BASE</span>' : '') + '</span><span class="v-day">' + st.itineraryLabel + '</span></span>' +
-            '<span class="v-right"><span class="v-code mono">' + st.code + '</span><span class="v-time-klcc mono">' + st.timeFromKlcc.replace(" (incl. transfer)", "") + '</span></span>' +
-          '</button>' +
-          (!isLast && seg.time ? '<div class="v-hop"><strong class="mono">' + seg.time + '</strong> · ' + seg.detail + '</div>' : '') +
-        '</li>';
-      }).join("");
-      return '<div class="line-card"><div class="line-card-top-bar" style="background:' + g.color + '"></div><div class="line-card-head"><span class="line-card-name" style="color:' + g.color + '">' + g.title + '</span><span class="line-card-dir">&darr; ' + g.dir + '</span><span class="line-card-ret">&uarr; ' + g.ret + '</span></div><ul class="v-stations">' + rows + '</ul></div>';
-    }).join("");
-
-    const coords = {
-      "klcc": { x: 780, y: 92, pos: "top" },
-      "dang-wangi": { x: 615, y: 92, pos: "top" },
-      "masjid-jamek": { x: 440, y: 92, pos: "top" },
-      "pasar-seni": { x: 255, y: 92, pos: "top" },
-      "kl-sentral": { x: 105, y: 92, pos: "top" },
-      "merdeka": { x: 440, y: 204, pos: "right" },
-      "bukit-bintang": { x: 690, y: 204, pos: "top" },
-      "bukit-jalil": { x: 440, y: 318, pos: "right" }
-    };
-
-    const nodes = DATA.stations.map(function(st){
-      const p = coords[st.id];
-      if (!p) return "";
-      const active = selectedStationId === st.id;
-      const dim = !isStationHighlighted(st);
-      const isRight = p.pos === "right";
-      const lineCol = st.lines[0] === "kj" ? "#e11d48" : st.lines[0] === "sp" ? "#ea580c" : "#059669";
-      let marker = '<circle cx="' + p.x + '" cy="' + p.y + '" r="8.5" fill="' + (active ? lineCol : 'var(--surface)') + '" stroke="' + lineCol + '" stroke-width="3.5"/>';
-      if (st.isInterchange) {
-        marker = '<circle cx="' + p.x + '" cy="' + p.y + '" r="11" fill="var(--surface)" stroke="var(--ink)" stroke-width="3.5"/><circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="' + lineCol + '"/>';
-      } else if (st.isBaseStation) {
-        marker = '<circle cx="' + p.x + '" cy="' + p.y + '" r="11" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/><circle cx="' + p.x + '" cy="' + p.y + '" r="4.5" fill="var(--accent)"/>';
-      }
-      return '<g data-st="' + st.id + '" style="cursor:pointer;opacity:' + (dim ? 0.25 : 1) + '">' +
-        '<circle cx="' + p.x + '" cy="' + p.y + '" r="24" fill="transparent"/>' +
-        (active ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="17" fill="none" stroke="var(--accent)" stroke-width="2.5"/>' : '') +
-        marker +
-        '<text x="' + (isRight ? p.x + 20 : p.x) + '" y="' + (isRight ? p.y - 2 : p.y - 22) + '" text-anchor="' + (isRight ? 'start' : 'middle') + '" fill="' + (active ? 'var(--accent)' : 'var(--ink)') + '" style="font-family:Plus Jakarta Sans,sans-serif;font-size:13px;font-weight:700">' + st.name + '</text>' +
-        '<text x="' + (isRight ? p.x + 20 : p.x) + '" y="' + (isRight ? p.y + 14 : p.y - 38) + '" text-anchor="' + (isRight ? 'start' : 'middle') + '" fill="var(--mute)" style="font-family:JetBrains Mono,monospace;font-size:11px">' + st.code + '</text>' +
-        (st.isBaseStation ? '<text x="' + p.x + '" y="' + (p.y + 28) + '" text-anchor="middle" fill="var(--accent)" style="font-size:11px;font-weight:700">BASE · Star Suites</text>' : '') +
-        (st.id === "bukit-jalil" ? '<text x="' + (p.x + 20) + '" y="' + (p.y + 30) + '" fill="var(--accent)" style="font-size:11px;font-weight:600">Nasional Stadium · BTS Concert (~35m from KLCC)</text>' : '') +
-      '</g>';
-    }).join("");
+    const ordered = routeDir === "going" ? DATA.concertStations : DATA.concertStations.slice().reverse();
+    const legs = DATA.concertLegs[routeDir];
 
     document.getElementById("transitDesktop").innerHTML =
-      '<svg viewBox="0 0 920 380" style="width:100%;height:auto;display:block" role="img" aria-label="KL LRT and MRT Schematic">' +
-        '<path d="M 105 92 L 855 92" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round" opacity="' + (routeFilter === "shopping" ? 0.2 : 0.95) + '"/>' +
-        '<text x="105" y="124" text-anchor="middle" fill="#e11d48" style="font-size:11px;font-weight:700">&larr; Toward Putra Heights</text>' +
-        '<text x="855" y="72" text-anchor="end" fill="#e11d48" style="font-size:11px;font-weight:700">Toward Gombak &rarr;</text>' +
-        '<text x="855" y="112" text-anchor="end" fill="#e11d48" style="font-family:Plus Jakarta Sans,sans-serif;font-size:11px;font-weight:800">Kelana Jaya Line</text>' +
-        '<text x="698" y="114" text-anchor="middle" fill="var(--mute)" style="font-family:JetBrains Mono,monospace;font-size:11px">~4 min</text>' +
-        '<text x="528" y="114" text-anchor="middle" fill="var(--mute)" style="font-family:JetBrains Mono,monospace;font-size:11px">~2 min</text>' +
-        '<text x="348" y="114" text-anchor="middle" fill="var(--mute)" style="font-family:JetBrains Mono,monospace;font-size:11px">~2 min</text>' +
-        '<text x="180" y="114" text-anchor="middle" fill="var(--mute)" style="font-family:JetBrains Mono,monospace;font-size:11px">~3 min</text>' +
-        '<path d="M 440 42 L 440 352" fill="none" stroke="#ea580c" stroke-width="7" stroke-linecap="round" opacity="' + ((routeFilter === "klcc" || routeFilter === "shopping") ? 0.2 : 0.95) + '"/>' +
-        '<text x="440" y="28" text-anchor="middle" fill="#ea580c" style="font-size:11px;font-weight:700">&uarr; Toward Sentul Timur</text>' +
-        '<text x="440" y="372" text-anchor="middle" fill="#ea580c" style="font-size:11px;font-weight:700">&darr; Toward Putra Heights (Concert Direction)</text>' +
-        '<text x="426" y="264" text-anchor="end" fill="#ea580c" style="font-family:Plus Jakarta Sans,sans-serif;font-size:11px;font-weight:800">Sri Petaling / Ampang Line</text>' +
-        '<text x="454" y="152" fill="var(--mute)" style="font-family:JetBrains Mono,monospace;font-size:11px">~2 min</text>' +
-        '<text x="454" y="264" fill="var(--mute)" style="font-family:JetBrains Mono,monospace;font-size:11px">~22 min (12 stops)</text>' +
-        '<path d="M 255 92 L 255 180 Q 255 204 279 204 L 775 204" fill="none" stroke="#059669" stroke-width="7" stroke-linecap="round" opacity="' + ((routeFilter === "concert" || routeFilter === "klcc") ? 0.2 : 0.95) + '"/>' +
-        '<text x="244" y="160" text-anchor="end" fill="#059669" style="font-size:11px;font-weight:700">Kwasa Damansara &uarr;</text>' +
-        '<text x="775" y="190" text-anchor="end" fill="#059669" style="font-family:Plus Jakarta Sans,sans-serif;font-size:11px;font-weight:800">Kajang Line (MRT)</text>' +
-        '<text x="775" y="224" text-anchor="end" fill="#059669" style="font-size:11px;font-weight:700">Toward Kajang &rarr;</text>' +
-        '<text x="348" y="224" text-anchor="middle" fill="var(--mute)" style="font-family:JetBrains Mono,monospace;font-size:11px">~2 min</text>' +
-        '<text x="565" y="224" text-anchor="middle" fill="var(--mute)" style="font-family:JetBrains Mono,monospace;font-size:11px">~3 min</text>' +
-        '<path d="M 105 92 L 28 92" fill="none" stroke="var(--mute)" stroke-width="3" stroke-dasharray="5 5"/>' +
-        '<text x="28" y="76" fill="var(--mute)" style="font-size:11px">KLIA Ekspres (30m)</text>' +
-        nodes +
+      '<svg viewBox="0 0 820 290" style="width:100%;height:auto;display:block" role="img" aria-label="Concert LRT route schematic">' +
+        '<path d="M 180 86 L 680 86" fill="none" stroke="#e11d48" stroke-width="8" stroke-linecap="round"/>' +
+        '<text x="430" y="58" text-anchor="middle" fill="#e11d48" style="font-family:Plus Jakarta Sans,sans-serif;font-size:12px;font-weight:800">Kelana Jaya Line (LRT 5) · ~6 min (3 stops)</text>' +
+        '<text x="430" y="112" text-anchor="middle" fill="#e11d48" style="font-size:11px;font-weight:700">' + (routeDir === "going" ? "&larr; Board toward Putra Heights" : "Return toward Gombak &rarr;") + '</text>' +
+        '<circle cx="515" cy="86" r="4.5" fill="var(--surface)" stroke="#e11d48" stroke-width="2.5"/><text x="515" y="130" text-anchor="middle" fill="var(--mute)" style="font-size:10px">Kampung Baru</text>' +
+        '<circle cx="345" cy="86" r="4.5" fill="var(--surface)" stroke="#e11d48" stroke-width="2.5"/><text x="345" y="130" text-anchor="middle" fill="var(--mute)" style="font-size:10px">Dang Wangi</text>' +
+        '<path d="M 180 86 L 180 246" fill="none" stroke="#ea580c" stroke-width="8" stroke-linecap="round"/>' +
+        '<text x="202" y="162" fill="#ea580c" style="font-family:Plus Jakarta Sans,sans-serif;font-size:12px;font-weight:800">Sri Petaling Line (LRT 4)</text>' +
+        '<text x="202" y="180" fill="var(--mute)" style="font-family:JetBrains Mono,monospace;font-size:11px">~24 min · 13 stops (via Hang Tuah &amp; Chan Sow Lin)</text>' +
+        '<text x="202" y="198" fill="#ea580c" style="font-size:11px;font-weight:700">' + (routeDir === "going" ? "&darr; Board toward Putra Heights (NOT Ampang)" : "&uarr; Board toward Sentul Timur") + '</text>' +
+        '<g data-st="klcc" style="cursor:pointer"><circle cx="680" cy="86" r="24" fill="transparent"/>' + (selectedStationId === "klcc" ? '<circle cx="680" cy="86" r="18" fill="none" stroke="var(--accent)" stroke-width="2.5"/>' : '') + '<circle cx="680" cy="86" r="11" fill="var(--surface)" stroke="#e11d48" stroke-width="4"/><text x="680" y="34" text-anchor="middle" fill="var(--mute)" style="font-family:JetBrains Mono,monospace;font-size:11px">KJ10</text><text x="680" y="52" text-anchor="middle" fill="var(--ink)" style="font-family:Plus Jakarta Sans,sans-serif;font-size:14px;font-weight:700">KLCC</text><text x="680" y="116" text-anchor="middle" fill="var(--accent)" style="font-size:11px;font-weight:700">Hotel Base · Star Suites</text></g>' +
+        '<g data-st="masjid-jamek" style="cursor:pointer"><circle cx="180" cy="86" r="24" fill="transparent"/>' + (selectedStationId === "masjid-jamek" ? '<circle cx="180" cy="86" r="19" fill="none" stroke="var(--accent)" stroke-width="2.5"/>' : '') + '<circle cx="180" cy="86" r="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="4"/><circle cx="180" cy="86" r="4.5" fill="#ea580c"/><text x="154" y="78" text-anchor="end" fill="var(--ink)" style="font-family:Plus Jakarta Sans,sans-serif;font-size:14px;font-weight:700">Masjid Jamek</text><text x="154" y="96" text-anchor="end" fill="var(--mute)" style="font-family:JetBrains Mono,monospace;font-size:11px">KJ13 &#8596; SP7</text><text x="154" y="112" text-anchor="end" fill="var(--mute)" style="font-size:10px">Paid-gate transfer</text></g>' +
+        '<g data-st="bukit-jalil" style="cursor:pointer"><circle cx="180" cy="246" r="24" fill="transparent"/>' + (selectedStationId === "bukit-jalil" ? '<circle cx="180" cy="246" r="18" fill="none" stroke="var(--accent)" stroke-width="2.5"/>' : '') + '<circle cx="180" cy="246" r="11" fill="var(--surface)" stroke="#ea580c" stroke-width="4"/><text x="202" y="242" fill="var(--ink)" style="font-family:Plus Jakarta Sans,sans-serif;font-size:14px;font-weight:700">Bukit Jalil · SP21</text><text x="202" y="260" fill="var(--accent)" style="font-size:11px;font-weight:700">Nasional Stadium (Direct Exit)</text></g>' +
       '</svg>';
 
-    const activeSt = DATA.stations.find(function(x){ return x.id === selectedStationId; }) || DATA.stations[0];
-    document.getElementById("stationDetail").innerHTML =
-      '<div><div class="sd-meta"><span class="sd-code mono">' + activeSt.code + '</span> · <strong class="mono">' + activeSt.timeFromKlcc + ' from KLCC</strong> · ' + activeSt.itineraryLabel + '</div><div class="sd-title">' + activeSt.name + '</div><div class="sd-dir">' + activeSt.boardDirection + '</div><p class="sd-tip">' + activeSt.routeTip + '</p></div>' +
-      (typeof activeSt.itineraryDayIndex === "number" ? '<button type="button" class="sd-jump" data-dayjump="' + activeSt.itineraryDayIndex + '">View Day 0' + (activeSt.itineraryDayIndex + 1) + ' &rarr;</button>' : '');
-
-    document.getElementById("cheatGrid").innerHTML = DATA.transitLines.map(function(l){
-      return '<div class="cheat-card"><div class="cheat-head" style="color:' + l.colorHex + '"><span class="cheat-dot" style="background:' + l.colorHex + '"></span><span>' + l.shortName + '</span></div><div class="cheat-term">&larr; ' + l.terminusStart + ' / ' + l.terminusEnd + ' &rarr;</div><p class="cheat-tip">' + l.fromKlccTip + '</p></div>';
+    const rowsHtml = ordered.map(function(st, idx){
+      const leg = legs[idx];
+      const prevLeg = idx > 0 ? legs[idx - 1] : null;
+      const isLast = idx === ordered.length - 1;
+      const active = selectedStationId === st.id;
+      const sign = routeDir === "going" ? st.goingSign : st.returnSign;
+      const dot = st.id === "masjid-jamek"
+        ? '<span class="v-dot-ring"><i style="background:' + st.colorHex + '"></i></span>'
+        : '<span class="v-dot" style="background:' + st.colorHex + '"></span>';
+      return '<li class="v-stop">' +
+        (prevLeg ? '<span class="v-spine-top" style="background:' + prevLeg.colorHex + '"></span>' : '') +
+        (!isLast && leg ? '<span class="v-spine-bot" style="background:' + leg.colorHex + '"></span>' : '') +
+        dot +
+        '<button type="button" class="v-btn" data-st="' + st.id + '" aria-pressed="' + active + '">' +
+          '<span style="min-width:0;flex:1"><span style="font-weight:700;font-size:14px;display:block">' + st.name + '</span><span style="font-size:12px;color:var(--mute);display:block">' + sign + '</span></span>' +
+          '<span class="mono" style="font-size:12px;font-weight:700;color:var(--mute);flex-shrink:0">' + st.code + '</span>' +
+        '</button>' +
+        (!isLast && leg ? '<div class="v-hop"><strong class="mono">' + leg.time + '</strong> · ' + leg.line + '</div>' : '') +
+      '</li>';
     }).join("");
+
+    document.getElementById("transitMobile").innerHTML =
+      '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:10px"><span>' + (routeDir === "going" ? "KLCC &rarr; Bukit Jalil Stadium" : "Bukit Jalil Stadium &rarr; KLCC") + '</span><span class="mono" style="color:var(--accent)">~35 min</span></div>' +
+      '<ul class="v-stations">' + rowsHtml + '</ul>';
+
+    const activeSt = DATA.concertStations.find(function(x){ return x.id === selectedStationId; }) || DATA.concertStations[1];
+    document.getElementById("stationDetail").innerHTML =
+      '<div style="min-width:0;flex:1"><div style="font-size:12px;color:var(--mute)"><strong class="mono" style="color:var(--accent)">' + activeSt.code + '</strong> · ' + activeSt.lineLabel + '</div><div style="font-weight:700;font-size:16px;margin-top:3px">' + activeSt.name + '</div><div style="font-size:12px;font-weight:700;margin-top:4px">' + (routeDir === "going" ? activeSt.goingSign : activeSt.returnSign) + '</div><p style="margin:6px 0 0;font-size:13px;color:var(--mute)">' + (routeDir === "going" ? activeSt.goingTip : activeSt.returnTip) + '</p></div>' +
+      '<button type="button" data-day3="1" style="min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:4px;background:var(--surface-subtle);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">Day 03 Concert Plan &rarr;</button>';
+
+    document.getElementById("toFroGrid").innerHTML =
+      '<div class="card-box"><div style="font-size:12px;font-weight:700;color:var(--accent)">&darr; TO STADIUM (KLCC &rarr; BUKIT JALIL)</div><p style="font-size:12px;color:var(--mute);margin:8px 0 4px"><strong style="color:var(--ink)">1. KLCC (KJ10):</strong> LRT 5 toward <strong>Putra Heights</strong> (3 stops · ~6 min)</p><p style="font-size:12px;color:var(--mute);margin:0 0 4px"><strong style="color:var(--ink)">2. Masjid Jamek:</strong> Stay inside gates &rarr; LRT 4 toward <strong>Putra Heights</strong> (13 stops · ~24 min)</p><p style="font-size:12px;color:#c2410c;font-weight:600;margin:0">Do not board Ampang branch trains at Masjid Jamek.</p></div>' +
+      '<div class="card-box"><div style="font-size:12px;font-weight:700">&uarr; RETURN TO HOTEL (BUKIT JALIL &rarr; KLCC)</div><p style="font-size:12px;color:var(--mute);margin:8px 0 4px"><strong style="color:var(--ink)">1. Bukit Jalil (SP21):</strong> LRT 4 toward <strong>Sentul Timur</strong> (13 stops · ~24 min)</p><p style="font-size:12px;color:var(--mute);margin:0 0 4px"><strong style="color:var(--ink)">2. Masjid Jamek:</strong> Stay inside gates &rarr; LRT 5 toward <strong>Gombak</strong> (3 stops · ~6 min)</p><p style="font-size:12px;color:var(--mute);margin:0">Exit at <strong style="color:var(--ink)">KLCC (KJ10)</strong> for Star Suites.</p></div>';
   }
 
-  document.getElementById("routeFilters").addEventListener("click", function(e){
-    const btn = e.target.closest("[data-rf]");
-    if (!btn) return;
-    routeFilter = btn.dataset.rf;
-    document.querySelectorAll("[data-rf]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.rf === routeFilter)); });
-    if (routeFilter === "concert") selectedStationId = "bukit-jalil";
-    if (routeFilter === "klcc") selectedStationId = "klcc";
-    if (routeFilter === "shopping") selectedStationId = "bukit-bintang";
+  document.getElementById("dirSwitch").addEventListener("click", function(e){
+    const b = e.target.closest("[data-dir]");
+    if (!b) return;
+    routeDir = b.dataset.dir;
+    document.querySelectorAll("[data-dir]").forEach(function(x){ x.setAttribute("aria-pressed", String(x.dataset.dir === routeDir)); });
     renderTransit();
   });
 
   document.getElementById("page-transit").addEventListener("click", function(e){
-    const stEl = e.target.closest("[data-st]");
-    if (stEl) {
-      selectedStationId = stEl.dataset.st;
-      renderTransit();
-      return;
-    }
-    const jumpBtn = e.target.closest("[data-dayjump]");
-    if (jumpBtn) {
-      switchModule("itinerary", Number(jumpBtn.dataset.dayjump));
-    }
+    const st = e.target.closest("[data-st]");
+    if (st) { selectedStationId = st.dataset.st; renderTransit(); return; }
+    if (e.target.closest("[data-day3]")) switchModule("itinerary", 2);
   });
 
   const drawer = document.getElementById("leftDrawer");
@@ -1688,17 +1068,10 @@
   drawer.addEventListener("click", function(e){ if (e.target === drawer) closeDrawer(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDrawer(); });
   drawer.addEventListener("click", function(e){
-    const modBtn = e.target.closest("[data-dmod]");
-    if (modBtn) {
-      closeDrawer();
-      switchModule(modBtn.dataset.dmod);
-      return;
-    }
-    const dayBtn = e.target.closest("[data-dday]");
-    if (dayBtn) {
-      closeDrawer();
-      switchModule("itinerary", Number(dayBtn.dataset.dday));
-    }
+    const m = e.target.closest("[data-dmod]");
+    if (m) { closeDrawer(); switchModule(m.dataset.dmod); return; }
+    const d = e.target.closest("[data-dday]");
+    if (d) { closeDrawer(); switchModule("itinerary", Number(d.dataset.dday)); }
   });
 
   const LS_FX = "klFxRate";
@@ -1721,10 +1094,10 @@
     { myr: 500, label: "Gift Haul" }
   ];
   const typicalCosts = [
-    { item: "LRT / MRT Single Ride", lo: 2, hi: 5, note: "KLCC to Chinatown or Bukit Jalil" },
-    { item: "KLIA Ekspres Airport Train", lo: 55, hi: 55, note: "KLIA T1/T2 to KL Sentral (30 min)" },
-    { item: "Grab Ride in Central KL", lo: 12, hi: 28, note: "Chinatown, Bukit Bintang, KL Tower" },
-    { item: "Jalan Alor Street Dinner", lo: 20, hi: 45, note: "Satay, noodles, dessert & drink" }
+    { item: "LRT / MRT Single Ride", lo: 2, hi: 5, note: "KLCC <-> Bukit Jalil or Chinatown" },
+    { item: "KLIA Ekspres Train", lo: 55, hi: 55, note: "KLIA T1/T2 to KL Sentral" },
+    { item: "Grab in Central KL", lo: 12, hi: 28, note: "Bukit Bintang, KL Tower, Chinatown" },
+    { item: "Jalan Alor Dinner", lo: 20, hi: 45, note: "Satay, noodles & drink" }
   ];
 
   const fxRateInput = document.getElementById("fxRateInput");
@@ -1735,19 +1108,17 @@
     const raw = parseFloat(fxAmountInput.value);
     const val = isFinite(raw) && raw >= 0 ? raw : 0;
     const out = fxDir === "myrToInr" ? val * fxRate : (fxRate > 0 ? val / fxRate : 0);
-    const statusText = fxSource === "live" ? "Live exchange rate" : fxSource === "custom" ? "Custom rate" : "Offline fallback rate (₹22.24)";
+    const statusText = fxSource === "live" ? "Live rate" : fxSource === "custom" ? "Custom rate" : "Offline fallback (₹22.24)";
 
-    document.getElementById("fxSourceLabel").textContent = "Malaysian Ringgit (MYR) · Indian Rupee (INR) · " + statusText;
+    document.getElementById("fxSourceLabel").textContent = "MYR ↔ INR · " + statusText;
     document.getElementById("fxInputLabel").textContent = fxDir === "myrToInr" ? "Amount in MYR (RM)" : "Amount in INR (₹)";
     document.getElementById("fxPrefix").textContent = fxDir === "myrToInr" ? "RM" : "₹";
-    document.getElementById("fxOutputLabel").textContent = fxDir === "myrToInr" ? "Estimated INR" : "Estimated MYR";
-    document.getElementById("fxResult").textContent = fxDir === "myrToInr"
-      ? "₹" + Math.round(out).toLocaleString("en-IN")
-      : "RM " + out.toFixed(2);
+    document.getElementById("fxOutputLabel").textContent = fxDir === "myrToInr" ? "INR Total" : "MYR Total";
+    document.getElementById("fxResult").textContent = fxDir === "myrToInr" ? ("₹" + Math.round(out).toLocaleString("en-IN")) : ("RM " + out.toFixed(2));
 
     document.getElementById("fxPresets").innerHTML = fxPresetsData.map(function(p){
       const active = fxDir === "myrToInr" && Number(fxAmountInput.value) === p.myr;
-      return '<button type="button" class="fx-preset" data-fxp="' + p.myr + '" aria-pressed="' + active + '"><span class="mono">RM ' + p.myr + '</span> · ' + p.label + '</button>';
+      return '<button type="button" class="fx-preset" data-fxp="' + p.myr + '" aria-pressed="' + active + '"><span class="mono" style="display:block;font-weight:700">RM ' + p.myr + '</span><span style="display:block;font-size:11px;opacity:0.75">' + p.label + '</span></button>';
     }).join("");
 
     document.getElementById("fxTypicalList").innerHTML = typicalCosts.map(function(row){
@@ -1755,7 +1126,7 @@
       const loI = Math.round(row.lo * fxRate).toLocaleString("en-IN");
       const hiI = Math.round(row.hi * fxRate).toLocaleString("en-IN");
       const inrTxt = row.lo === row.hi ? ("₹" + loI) : ("₹" + loI + "–₹" + hiI);
-      return '<li class="fx-list-row"><div><div style="font-weight:600">' + row.item + '</div><div style="font-size:12px;color:var(--mute)">' + row.note + '</div></div><div style="text-align:right"><div class="mono" style="font-size:12px;font-weight:700">' + myrTxt + '</div><div class="mono" style="font-size:12px;font-weight:600;color:var(--accent)">' + inrTxt + '</div></div></li>';
+      return '<li class="fx-list-row"><div style="min-width:0"><div style="font-weight:600">' + row.item + '</div><div style="font-size:12px;color:var(--mute)">' + row.note + '</div></div><div style="text-align:right;flex-shrink:0"><div class="mono" style="font-size:12px;font-weight:700">' + myrTxt + '</div><div class="mono" style="font-size:12px;font-weight:600;color:var(--accent)">' + inrTxt + '</div></div></li>';
     }).join("");
 
     document.getElementById("fxRefSub").textContent = "1 RM = ₹" + fxRate.toFixed(2);
@@ -1786,10 +1157,7 @@
     if (isFinite(parsed) && parsed > 0) {
       fxRate = parsed;
       fxSource = "custom";
-      try {
-        localStorage.setItem(LS_FX, String(fxRate));
-        localStorage.setItem(LS_FX_CUSTOM, "true");
-      } catch(e) {}
+      try { localStorage.setItem(LS_FX, String(fxRate)); localStorage.setItem(LS_FX_CUSTOM, "true"); } catch(e) {}
       renderFx();
     }
   });
@@ -1804,13 +1172,8 @@
   document.getElementById("fxSwap").addEventListener("click", function(){
     const raw = parseFloat(fxAmountInput.value);
     const val = isFinite(raw) && raw >= 0 ? raw : 0;
-    if (fxDir === "myrToInr") {
-      fxDir = "inrToMyr";
-      fxAmountInput.value = String(Math.round(val * fxRate));
-    } else {
-      fxDir = "myrToInr";
-      fxAmountInput.value = fxRate > 0 ? (val / fxRate).toFixed(0) : "50";
-    }
+    if (fxDir === "myrToInr") { fxDir = "inrToMyr"; fxAmountInput.value = String(Math.round(val * fxRate)); }
+    else { fxDir = "myrToInr"; fxAmountInput.value = fxRate > 0 ? (val / fxRate).toFixed(0) : "50"; }
     renderFx();
   });
   document.getElementById("page-currency").addEventListener("click", function(e){
